@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+        Base Page 
+        {% endblock %}
+    </title>
+
+        {% block css %}
+            <link rel="stylesheet" href="{% static "style.css" %}">
+           
+        
+        {% endblock %}
+
+</head>
+<body>
+    <!-- Header -->
+    <header>
+
+        {% comment %} <h1> My WebSite </h1> {% endcomment %}
+        
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-logo">myWeb</a>
+            <button class="navbar-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="navbar-menu">
+                <li><a href="{% url "home" %}">Home</a></li>
+                <li><a href="{% url "content" %}">content</a></li>
+                <li><a href="{% url "about" %}">About</a></li>
+                <li><a href="{% url "contact" %}">Contact</a></li>
+                <li><a href="{% url "service" %}">Service</a></li>
+                <li><a href="{% url "signup" %}">signup</a></li>
+                <li><a href="/admin/">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+        {% block content %}
+
+    <h1>base Page !</h1>
+        {% endblock %}
+
+    <!-- Footer -->
+    <footer>
+        <p>copyright &copy; My WebSite</p>
+
+    </footer>
+        
+
+    {% block javaScript %}
+        <script src="{% static "script.js" %}"></script>
+    {% endblock %}
+    
+</body>
+</html>

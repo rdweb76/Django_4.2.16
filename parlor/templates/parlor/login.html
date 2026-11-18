@@ -1,0 +1,30 @@
+{% extends 'parlor/base.html' %}
+
+{% block title %}एडमिन लॉगिन{% endblock %}
+
+{% block extra_style %}
+<style>
+    .box { background: #1e1e1e; padding: 30px; border: 1px solid #d4af37; border-radius: 8px; width: 350px; margin: 50px auto; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3); }
+    h2 { text-align: center; color: #d4af37; margin-top: 0; }
+    .error { color: #ff6b6b; font-size: 0.9rem; text-align: center; margin-bottom: 10px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h2>एडमिन लॉगिन</h2>
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="POST" action="{% url 'admin_login' %}">
+        {% csrf_token %}
+        <label>यूजरनेम:</label>
+        <input type="text" name="username" required>
+        
+        <label>पासवर्ड:</label>
+        <input type="password" name="password" required>
+        
+        <button type="submit" class="btn-gold" style="width: 100%; margin-top: 25px;">लॉगिन करें</button>
+    </form>
+</div>
+{% endblock %}

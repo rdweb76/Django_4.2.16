@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+
+    {% block title %}Content{% endblock %}
+
+    {% block content %}
+    <h3>Contact Form</h3>
+
+    <form action="" method='POST'>
+        {% csrf_token %}
+
+        
+        <h1><label > Student Name : </label>
+            <input type="text" name='name'>
+        </h1>
+        <select name="Country" id="#">
+            <option value="India">India</option>
+            <option value="Pakistan">Pakistan</option>
+            <option value="America">America</option>
+            <option value="Chaina">Chaina</option>
+            <option value="Africa">Africa</option>
+            <option value="France">France</option>
+            <option value="Japan">Japan</option>
+            <option value="South_Coria">South Coria</option>
+        </select>
+        <button type='submit'>Save Data</button>
+    </form>
+       
+        {% if messages %}
+
+            {% for m in messages %}
+                <h1>{{ m }}</h1>
+            {% endfor %}
+        {% endif %}
+
+
+    {% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'parlor/base.html' %}
+
+{% block title %}अपॉइंटमेंट बुकिंग{% endblock %}
+
+{% block extra_style %}
+<style>
+    .box { background: #1e1e1e; padding: 30px; border: 1px solid #d4af37; border-radius: 8px; width: 400px; margin: 40px auto; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3); }
+    h2 { text-align: center; color: #d4af37; margin-top: 0; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h2>अपॉइंटमेंट बुकिंग फॉर्म</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label>आपका नाम:</label>
+        <input type="text" name="name" required placeholder="पूरा नाम लिखें">
+        
+        <label>मोबाइल नंबर:</label>
+        <input type="text" name="phone" required placeholder="मोबाइल नंबर">
+        
+        <label>सर्विस / आउटफिट चुनें:</label>
+        <select name="service">
+            <option value="Bridal Makeup">ब्राइडल मेकअप</option>
+            <option value="Outfit Lehenga">आउटफिट (लहंगा)</option>
+            <option value="Outfit Sherwani">आउटफिट (शेरवानी)</option>
+            <option value="Party Makeup">पार्टी मेकअप</option>
+        </select>
+        
+        <button type="submit" class="btn-gold" style="width: 100%; margin-top: 25px;">बुकिंग कन्फर्म करें</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'parlor/base.html' %}
+
+{% block title %}रॉयल मेकअप & आउटफिट गैलरी{% endblock %}
+
+{% block extra_style %}
+<style>
+    .hero { text-align: center; padding: 20px 20px 40px 20px; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 10px; color: #d4af37; }
+    .filter-buttons { text-align: center; margin-bottom: 30px; }
+    .filter-buttons a { color: #121212; background-color: #d4af37; padding: 8px 16px; margin: 0 5px; text-decoration: none; border-radius: 4px; font-weight: bold; }
+    .filter-buttons a:hover { background-color: #fff; }
+    .gallery-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background-color: #1e1e1e; border: 1px solid #d4af37; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 8px rgba(212, 175, 55, 0.2); }
+    .card img { width: 100%; height: 250px; object-fit: cover; }
+    .card-body { padding: 15px; }
+    .card-body h3 { margin: 0 0 10px 0; color: #fff; }
+    .card-body p { margin: 5px 0; color: #aaa; font-size: 0.9rem; }
+    .btn-book { display: block; text-align: center; background-color: #d4af37; color: #121212; padding: 10px; text-decoration: none; font-weight: bold; margin-top: 15px; border-radius: 4px; }
+    .btn-book:hover { background-color: #fff; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>हमारे रॉयल मेकअप और आउटफिट कलेक्शंस</h1>
+    <p>अपनी खास पलों को और भी खूबसूरत बनाएं</p>
+</div>
+
+<div class="filter-buttons">
+    <a href="{% url 'home' %}">सभी देखें</a>
+    <a href="?category=Bridal">ब्राइडल मेकअप</a>
+    <a href="?category=Outfit">आउटफिट (लहंगा/शेरवानी)</a>
+    <a href="?category=Party">पार्टी मेकअप</a>
+</div>
+
+<div class="gallery-container">
+    {% for img in images %}
+    <div class="card">
+        <img src="{{ img.image_url }}" alt="{{ img.title }}">
+        <div class="card-body">
+            <h3>{{ img.title }}</h3>
+            <p><strong>कैटगरी:</strong> {{ img.category }}</p>
+            <p><strong>स्थान:</strong> {{ img.address }}</p>
+            <a href="{% url 'book' %}" class="btn-book">बुक नाउ</a>
+        </div>
+    </div>
+    {% empty %}
+    <p style="text-align: center; grid-column: 1 / -1; color: #aaa;">अभी कोई फोटो उपलब्ध नहीं है।</p>
+    {% endfor %}
+</div>
+{% endblock %}
