@@ -1,5 +1,5 @@
 /* Navbar Css */
-*{
+/*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -88,7 +88,7 @@ li a:hover{
 
 /* Navbar-Media */
 
-@media(max-width : 700px){
+/*@media(max-width : 700px){
     .navbar{
         backdrop-filter: none;
         height: 70px;

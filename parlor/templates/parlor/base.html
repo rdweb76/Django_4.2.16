@@ -1,112 +1,219 @@
+
+{% load static %}
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}रॉयल पार्लर & आउटफिट{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Glam & Glow - Royal Makeup Parlour{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'parlor/css/base.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
     <style>
-        body { 
-            background-color: #121212; 
-            color: #d4af37; 
-            font-family: Arial, sans-serif; 
-            margin: 0; 
-            padding: 0; 
+        .logout-form {
+            display: inline-flex;
+            margin: 0;
         }
-        /* कॉमन हेडर / नेविगेशन बार */
-        header { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 20px 40px; 
-            border-bottom: 2px solid #d4af37; 
-            background-color: #1a1a1a;
+
+        .logout-btn {
+            background: #8b2020 !important;
+            color: white !important;
+            border-color: #8b2020 !important;
         }
-        .logo { 
-            font-size: 1.5rem; 
-            font-weight: bold; 
-            color: #d4af37; 
-            text-decoration: none; 
-        }
-        .nav-links a { 
-            background: #d4af37; 
-            color: #121212; 
-            padding: 8px 15px; 
-            margin-left: 10px;
-            text-decoration: none; 
-            border-radius: 4px; 
-            font-weight: bold; 
-        }
-        .nav-links a:hover {
-            background: #fff;
-        }
-        /* मुख्य कंटेंट एरिया */
-        .content { 
-            padding: 30px 40px; 
-            min-height: 70vh; 
-        }
-        /* कॉमन फुटर */
-        footer {
-            text-align: center;
-            padding: 20px;
-            border-top: 1px solid #d4af37;
-            color: #aaa;
-            font-size: 0.9rem;
-            background-color: #1a1a1a;
-        }
-        /* बटन्स और फॉर्म्स की कॉमन रॉयल स्टाइल */
-        .btn-gold { 
-            background-color: #d4af37; 
-            color: #121212; 
-            padding: 10px 20px; 
-            text-decoration: none; 
-            font-weight: bold; 
-            border-radius: 4px; 
-            border: none;
-            cursor: pointer;
-            display: inline-block;
-        }
-        .btn-gold:hover { 
-            background-color: #fff; 
-        }
-        input, select { 
-            width: 100%; 
-            padding: 10px; 
-            margin-top: 5px; 
-            background: #2a2a2a; 
-            border: 1px solid #d4af37; 
-            color: #fff; 
-            border-radius: 4px; 
-            box-sizing: border-box; 
-        }
-        label { 
-            display: block; 
-            margin-top: 15px; 
-            color: #fff; 
+
+        .logout-btn:hover {
+            background: #b52b2b !important;
+            color: white !important;
         }
     </style>
-    {% block extra_style %}{% endblock %}
 </head>
+
 <body>
 
-    <!-- सभी पेजों पर दिखने वाला कॉमन हेडर -->
+    <!-- HEADER -->
     <header>
-        <a href="{% url 'home' %}" class="logo">✨ Royal Parlour & Outfit</a>
-        <div class="nav-links">
-            <a href="{% url 'home' %}">होम / गैलरी</a>
-            <a href="{% url 'book' %}">बुक नाउ</a>
-            <a href="{% url 'admin_login' %}">एडमिन लॉगिन</a>
+
+        <div class="logo gold-text">
+            ✨ Glam & Glow
         </div>
+
+        <div class="header-right">
+
+            <!-- NAVIGATION -->
+            <nav id="mainNav">
+
+                <div class="nav-indicator" id="navIndicator"></div>
+
+                <ul>
+
+                    <li>
+                        <a href="{% url 'parlor_home' %}"
+                           class="nav-link {% if request.resolver_match.url_name == 'parlor_home' %}active{% endif %}">
+                            Home & Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                    <a href="{% url 'parlor_home' %}#services" class="nav-link">
+                        Services
+                    </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'book' %}"
+                           class="nav-link {% if request.resolver_match.url_name == 'book' %}active{% endif %}">
+                            Booking
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'upload_image' %}"
+                           class="nav-link {% if request.resolver_match.url_name == 'upload_image' %}active{% endif %}">
+                            Upload Photo
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'parlor_home' %}#contact" class="nav-link">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+
+            <!-- THEME SWITCHER -->
+            <button type="button"
+                    id="themeToggleBtn"
+                    class="theme-switcher-btn mode-gold"
+                    aria-label="Switch Theme"
+                    title="Switch Theme">
+
+                <span id="themeIcon">👑</span>
+
+                <span class="theme-switcher-label" id="themeLabel">
+                    Gold Theme
+                </span>
+
+            </button>
+
+
+            <!-- LOGOUT BUTTON -->
+            {% if request.user.is_authenticated and request.user.is_staff %}
+
+                <form method="POST"
+                      action="{% url 'admin_logout' %}"
+                      class="logout-form">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="theme-switcher-btn logout-btn">
+                        Logout
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+
+            <!-- MOBILE MENU BUTTON -->
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle Menu">
+                ☰
+            </button>
+
+        </div>
+
     </header>
 
-    <!-- हर पेज का अलग कंटेंट यहाँ आएगा -->
-    <div class="content">
-        {% block content %}
-        {% endblock %}
+
+    <!-- MAIN CONTENT -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox-modal"
+         id="lightboxModal"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Full Image View">
+
+        <button type="button"
+                class="lightbox-close"
+                id="lightboxClose"
+                aria-label="Close Image">
+            ✕
+        </button>
+
+        <div class="lightbox-content-box" id="lightboxContentBox">
+
+            <img src=""
+                 alt=""
+                 class="lightbox-img"
+                 id="lightboxImg">
+
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+
+        </div>
+
     </div>
 
-    <!-- सभी पेजों पर दिखने वाला कॉमन फुटर -->
-    <footer>
-        <p>&copy; 2026 Royal Makeup Parlour & Outfit. सर्वाधिकार सुरक्षित।</p>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+
+        <div class="footer-content">
+
+            <div class="footer-section">
+                <h3>Glam & Glow Parlour</h3>
+                <p>Your beauty, our royal touch.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Timing</h3>
+                <p>Monday - Sunday: 09:30 AM to 08:00 PM</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Address: Main Market, Uttar Pradesh</p>
+                <p>Phone: +91 9876543210</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Location</h3>
+
+                <a href="https://maps.google.com"
+                   target="_blank"
+                   class="map-link">
+                    View on Google Maps 🗺️
+                </a>
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 Glam & Glow Royal Makeup Parlour.
+            All Rights Reserved.
+        </p>
+
     </footer>
+
+
+    <!-- JAVASCRIPT -->
+  
+    {% block extra_script %}{% endblock %}
+
+<script src="{% static 'parlor/js/base.js' %}"></script>
 
 </body>
 </html>

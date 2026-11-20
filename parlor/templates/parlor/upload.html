@@ -1,22 +1,41 @@
+
 {% extends 'parlor/base.html' %}
+{% load static %}
 
-{% block title %}फोटो अपलोड पैनल{% endblock %}
+{% block title %}Photo Upload Panel - Glam & Glow{% endblock %}
 
-{% block extra_style %}
-<style>
-    .container { max-width: 500px; margin: 30px auto; background: #1e1e1e; padding: 30px; border: 1px solid #d4af37; border-radius: 8px; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3); }
-    h2 { text-align: center; color: #d4af37; margin-top: 0; }
-    .form-control { width: 100%; padding: 10px; margin-top: 5px; background: #2a2a2a; border: 1px solid #d4af37; color: #fff; border-radius: 4px; box-sizing: border-box; }
-</style>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'parlor/css/upload.css' %}">
 {% endblock %}
 
 {% block content %}
-<div class="container">
-    <h2>नया फोटो अपलोड करें (Google Drive)</h2>
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn-gold" style="width: 100%; margin-top: 20px;">ड्राइव पर अपलोड करें</button>
-    </form>
-</div>
+
+<section class="section-padding">
+
+    <h2 class="heading gold-text">Upload New Photo</h2>
+
+    <div class="upload-card">
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="upload-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-upload gold-bg">
+                Upload to Drive
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
 {% endblock %}
