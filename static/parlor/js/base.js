@@ -8,7 +8,7 @@
                 bodyClass: '',
                 btnClass: 'mode-gold',
                 icon: '👑',
-                label: 'Gold Theme',
+                label: ' Gold 👑 Theme ',
                 title: 'Current: Gold Theme (Click for Rose)'
             },
 
@@ -16,7 +16,7 @@
                 bodyClass: 'theme-rose',
                 btnClass: 'mode-rose',
                 icon: '🌸',
-                label: 'Rose Theme',
+                label: 'Rose 🌸 Theme ',
                 title: 'Current: Rose Theme (Click for Dark)'
             },
 
@@ -24,7 +24,7 @@
                 bodyClass: 'theme-dark',
                 btnClass: 'mode-dark',
                 icon: '🌑',
-                label: 'Dark Theme',
+                label: 'Dark 🌑 Theme ',
                 title: 'Current: Dark Theme (Click for Gold)'
             }
 
@@ -32,7 +32,6 @@
 
 
         const themeToggleBtn = document.getElementById('themeToggleBtn');
-        const themeIcon = document.getElementById('themeIcon');
         const themeLabel = document.getElementById('themeLabel');
 
 
@@ -55,7 +54,6 @@
 
             themeToggleBtn.classList.add(info.btnClass);
 
-            themeIcon.textContent = info.icon;
             themeLabel.textContent = info.label;
 
             themeToggleBtn.setAttribute('title', info.title);

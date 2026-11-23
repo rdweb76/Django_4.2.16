@@ -14,6 +14,22 @@ html {
     scroll-behavior: smooth;
 }
 
+/* ========== Loout Button ================= */
+.logout-form {
+            display: inline-flex;
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: #ff0000 !important;
+            color: white !important;
+            border-color: #5a1616 !important;
+        }
+
+        .logout-btn:hover {
+            background: #793939 !important;
+            color: rgb(213, 213, 213) !important;
+        }
 
 /* ==============================
    THEME VARIABLES
@@ -189,8 +205,8 @@ header {
     padding: 8px 15px;
     border-radius: 25px;
     border: 1px solid var(--accent-border);
-    background: var(--bg-secondary);
-    color: var(--accent-main);
+    background: var(--pill-gradient);
+    color: var(--accent-dark-text);
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -214,6 +230,14 @@ header {
 
 .theme-switcher-btn.mode-dark {
     box-shadow: 0 0 10px rgba(203, 213, 225, 0.2);
+}
+
+.themeprofile {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
 }
 
 

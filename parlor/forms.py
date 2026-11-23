@@ -6,8 +6,9 @@ from .models import GalleryImage
 CATEGORY_CHOICES = [
     ('', 'Select Category'),
     ('Bridal', 'Bridal Makeup'),
-    ('Outfit', 'Outfit (Lehenga/Sherwani)'),
+    ('Engagement', 'Engagement'),
     ('Party', 'Party Makeup'),
+    ('Outfit', 'Outfit (Lehenga/Sherwani)'),
 ]
 
 

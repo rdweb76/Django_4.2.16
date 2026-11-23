@@ -106,6 +106,7 @@ def upload_image_view(request):
             file_content = base64.b64encode(
                 uploaded_file.read()
             ).decode('utf-8')
+            print("Image size:", len(file_content) / (1024 * 1024), "MB")
 
             payload = {
                 'fileName': uploaded_file.name,
@@ -122,7 +123,7 @@ def upload_image_view(request):
                 response = requests.post(
                     script_url,
                     json=payload,
-                    timeout=30
+                    timeout=(30, 300)
                 )
 
                 response.raise_for_status()

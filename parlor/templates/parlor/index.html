@@ -33,9 +33,11 @@
 
     <div class="hero-right">
         <div class="royal-graphic">
-            <span class="royal-crown">👑</span>
+             <img src="{% static 'parlor/img/charu.jpg' %}"
+            {% comment %} <span class="royal-crown">👑</span>
             <h2>Bridal Special</h2>
-            <p>Royal Glow & Styling</p>
+            <p>Royal Glow & Styling</p> {% endcomment %}
+            class="hero-profile-photo">
         </div>
     </div>
 </section>
@@ -226,29 +228,18 @@
 
     <div class="gallery-filters">
 
-        <a href="{% url 'parlor_home' %}#gallery"
-           class="filter-btn {% if not selected_category %}active{% endif %}">
-            All
-        </a>
-
-        <a href="?category=Bridal#gallery"
-           class="filter-btn {% if selected_category == 'Bridal' %}active{% endif %}">
-            Bridal
-        </a>
-
-        <a href="?category=Outfit#gallery"
-           class="filter-btn {% if selected_category == 'Outfit' %}active{% endif %}">
-            Outfit
-        </a>
-
-        <a href="?category=Party#gallery"
-           class="filter-btn {% if selected_category == 'Party' %}active{% endif %}">
-            Party
-        </a>
-
+        <a href="{% url 'parlor_home' %}#gallery"class="filter-btn {% if not selected_category %}active{% endif %}"> All</a>
+           
+        <a href="?category=Bridal#gallery"class="filter-btn {% if selected_category == 'Bridal' %}active{% endif %}">Bridal</a>
+        
+        <a href="?category=Engagement#gallery"class="filter-btn {% if selected_category == 'Engagement' %}active{% endif %}">Engagement</a>
+            
+        <a href="?category=Party#gallery"class="filter-btn {% if selected_category == 'Party' %}active{% endif %}">Party</a>
+        
+        <a href="?category=Outfit#gallery"class="filter-btn {% if selected_category == 'Outfit' %}active{% endif %}"> Outfit</a>
+           
     </div>
-
-
+        
     <div class="gallery-grid">
 
         {% for img in images %}
@@ -260,8 +251,8 @@
                     class="gallery-thumb-btn"
                     data-lightbox-src="{{ img.image_url }}"
                     data-lightbox-caption="{{ img.title }} ({{ img.category }})"
-                    aria-label="View {{ img.title }} in full size"
-                >
+                    aria-label="View {{ img.title }} in full size" >
+               
                     <img src="{{ img.image_url }}" alt="{{ img.title }}">
                 </button>
 

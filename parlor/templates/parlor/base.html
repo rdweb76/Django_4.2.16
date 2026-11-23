@@ -6,6 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="icon" type="image/png" href="{% static 'parlor/img/favicon/a.png' %}">
+      
+
     <title>{% block title %}Glam & Glow - Royal Makeup Parlour{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'parlor/css/base.css' %}">
@@ -13,21 +16,7 @@
     {% block extra_css %}{% endblock %}
 
     <style>
-        .logout-form {
-            display: inline-flex;
-            margin: 0;
-        }
-
-        .logout-btn {
-            background: #8b2020 !important;
-            color: white !important;
-            border-color: #8b2020 !important;
-        }
-
-        .logout-btn:hover {
-            background: #b52b2b !important;
-            color: white !important;
-        }
+       
     </style>
 </head>
 
@@ -50,38 +39,24 @@
                 <ul>
 
                     <li>
-                        <a href="{% url 'parlor_home' %}"
-                           class="nav-link {% if request.resolver_match.url_name == 'parlor_home' %}active{% endif %}">
-                            Home & Gallery
-                        </a>
+                        <a href="{% url 'parlor_home' %}"class="nav-link {% if request.resolver_match.url_name == 'parlor_home' %}active{% endif %}">Home & Gallery</a>
                     </li>
 
                     <li>
-                    <a href="{% url 'parlor_home' %}#services" class="nav-link">
-                        Services
-                    </a>
+                        <a href="{% url 'parlor_home' %}#services" class="nav-link">Services</a>
                     </li>
 
                     <li>
-                        <a href="{% url 'book' %}"
-                           class="nav-link {% if request.resolver_match.url_name == 'book' %}active{% endif %}">
-                            Booking
-                        </a>
+                        <a href="{% url 'parlor_home' %}#contact" class="nav-link">Contact Us</a>
                     </li>
 
                     <li>
-                        <a href="{% url 'upload_image' %}"
-                           class="nav-link {% if request.resolver_match.url_name == 'upload_image' %}active{% endif %}">
-                            Upload Photo
-                        </a>
+                        <a href="{% url 'book' %}"class="nav-link {% if request.resolver_match.url_name == 'book' %}active{% endif %}">Booking </a>
                     </li>
 
                     <li>
-                        <a href="{% url 'parlor_home' %}#contact" class="nav-link">
-                            Contact Us
-                        </a>
+                        <a href="{% url 'upload_image' %}"class="nav-link {% if request.resolver_match.url_name == 'upload_image' %}active{% endif %}">Upload Photo </a>   
                     </li>
-
                 </ul>
             </nav>
 
@@ -92,8 +67,9 @@
                     class="theme-switcher-btn mode-gold"
                     aria-label="Switch Theme"
                     title="Switch Theme">
-
-                <span id="themeIcon">👑</span>
+                <img src="{% static 'parlor/img/charu.jpg' %}"
+                        alt="Profile"
+                        class="themeprofile">
 
                 <span class="theme-switcher-label" id="themeLabel">
                     Gold Theme
@@ -185,14 +161,14 @@
 
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p>Address: Main Market, Uttar Pradesh</p>
-                <p>Phone: +91 9876543210</p>
+                <p>Address: Sabji Mandi, Gursahaiganj, Uttar Pradesh</p>
+                <p>Phone: +91 7754041762</p>
             </div>
 
             <div class="footer-section">
                 <h3>Location</h3>
 
-                <a href="https://maps.google.com"
+                <a href="https://maps.app.goo.gl/Kbw6gMCtPSfCe5Ge6"
                    target="_blank"
                    class="map-link">
                     View on Google Maps 🗺️

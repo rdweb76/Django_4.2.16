@@ -56,7 +56,18 @@
     text-decoration: none;
     font-weight: bold;
 }
+.hero-profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
 
+/* .royal-graphic {
+    overflow: hidden;
+    padding: 0;
+} */
 .royal-graphic {
     width: 290px;
     height: 290px;
@@ -69,22 +80,12 @@
     box-shadow: var(--pill-shadow);
     color: var(--accent-dark-text);
     text-align: center;
-    padding: 20px;
+    padding: 10px;
     border: 4px solid var(--accent-border);
 }
 
 .royal-crown {
     font-size: 54px;
-}
-
-.royal-graphic h2 {
-    margin-top: 10px;
-    font-size: 22px;
-}
-
-.royal-graphic p {
-    font-weight: bold;
-    margin-top: 5px;
 }
 
 .gallery-section-bg {
