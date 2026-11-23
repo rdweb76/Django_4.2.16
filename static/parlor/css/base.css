@@ -204,7 +204,7 @@ header {
     gap: 7px;
     padding: 8px 15px;
     border-radius: 25px;
-    border: 1px solid var(--accent-border);
+    border: 2px solid var(--accent-border);
     background: var(--pill-gradient);
     color: var(--accent-dark-text);
     font-size: 13px;
@@ -238,6 +238,7 @@ header {
     border-radius: 50%;
     object-fit: cover;
     vertical-align: middle;
+     border: 2px solid var(--accent-border);
 }
 
 
