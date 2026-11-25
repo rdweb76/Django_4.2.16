@@ -240,37 +240,38 @@
            
     </div>
         
-    <div class="gallery-grid">
+    
+<div class="gallery-grid">
 
-        {% for img in images %}
+    {% for album in albums %}
 
-            <div class="gallery-item">
+        <a href="{% url 'album_detail' album.id %}" class="gallery-item">
 
-                <button
-                    type="button"
-                    class="gallery-thumb-btn"
-                    data-lightbox-src="{{ img.image_url }}"
-                    data-lightbox-caption="{{ img.title }} ({{ img.category }})"
-                    aria-label="View {{ img.title }} in full size" >
-               
-                    <img src="{{ img.image_url }}" alt="{{ img.title }}">
-                </button>
+            {% with cover=album.images.first %}
 
-                <div class="item-title">
-                    {{ img.title }} ({{ img.category }})
-                </div>
+                {% if cover %}
+                    <img src="{{ cover.image_url }}" alt="{{ album.name }}">
+                {% endif %}
 
+            {% endwith %}
+
+            <div class="item-title">
+                {{ album.name }}
+                <span>({{ album.images.count }} Photos)</span>
             </div>
 
-        {% empty %}
+        </a>
 
-            <p class="empty-gallery-msg">
-                No photos found in this category.
-            </p>
+    {% empty %}
 
-        {% endfor %}
+        <p class="empty-gallery-msg">
+            No albums found in this category.
+        </p>
 
-    </div>
+    {% endfor %}
+
+</div>
+
 
 </section>
 

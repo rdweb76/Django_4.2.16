@@ -6,41 +6,59 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required
 from django.views.decorators.http import require_POST
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 
-from .forms import GalleryImageForm
-from .models import GalleryImage
+from .models import Album, GalleryImage
+from .forms import GalleryImageForm, AlbumForm
 
 
 # 1. Main Website Home Page
 def home_view(request):
-    images = GalleryImage.objects.all().order_by('-uploaded_at')
+
+    albums = Album.objects.prefetch_related('images').all().order_by('-created_at')
 
     category = request.GET.get('category')
 
     if category:
-        images = images.filter(category__iexact=category)
+        albums = albums.filter(
+            images__category__iexact=category
+        ).distinct()
 
     context = {
-        'images': images,
+        'albums': albums,
         'selected_category': category,
     }
 
     return render(request, 'parlor/index.html', context)
 
 
-# 2. Booking Page
+# 2. Album Detail Page
+def album_detail_view(request, album_id):
+
+    album = get_object_or_404(Album, id=album_id)
+
+    images = album.images.all().order_by('-uploaded_at')
+
+    context = {
+        'album': album,
+        'images': images,
+    }
+
+    return render(request, 'parlor/album_detail.html', context)
+
+
+# 3. Booking Page
 def book_view(request):
+
     if request.method == 'POST':
         return render(request, 'parlor/book_success.html')
 
     return render(request, 'parlor/book.html')
 
 
-# 3. Admin Login Page
+# 4. Admin Login Page
 def admin_login_view(request):
 
-    # Already logged-in admin
     if request.user.is_authenticated and request.user.is_staff:
         return redirect('upload_image')
 
@@ -64,6 +82,7 @@ def admin_login_view(request):
             return redirect('upload_image')
 
         else:
+
             error = 'Invalid username or password, or you are not an admin!'
 
             return render(
@@ -75,7 +94,7 @@ def admin_login_view(request):
     return render(request, 'parlor/login.html')
 
 
-# 4. Admin Logout
+# 5. Admin Logout
 @require_POST
 def admin_logout_view(request):
 
@@ -86,36 +105,42 @@ def admin_logout_view(request):
     return redirect('admin_login')
 
 
-# 5. Secure Photo Upload Page
+# 6. Photo Upload and Album Management
 @staff_member_required(login_url='admin_login')
 def upload_image_view(request):
 
-    if request.method == 'POST':
+    album_form = AlbumForm()
+    form = GalleryImageForm()
+
+    if request.method == 'POST' and 'upload_photo' in request.POST:
+
+        album_id = request.POST.get('album')
+
+        # Existing Album or New Album
+        if album_id:
+            album = get_object_or_404(Album, id=album_id)
+            album_form = AlbumForm(request.POST, instance=album)
+        else:
+            album = None
+            album_form = AlbumForm(request.POST)
 
         form = GalleryImageForm(request.POST, request.FILES)
 
-        if form.is_valid():
-
-            title = form.cleaned_data['title']
-            category = form.cleaned_data['category']
-            address = form.cleaned_data['address']
+        if form.is_valid() and album_form.is_valid():
 
             uploaded_file = request.FILES['image_file']
 
-            # Convert image into Base64
             file_content = base64.b64encode(
                 uploaded_file.read()
             ).decode('utf-8')
-            print("Image size:", len(file_content) / (1024 * 1024), "MB")
 
             payload = {
                 'fileName': uploaded_file.name,
                 'mimeType': uploaded_file.content_type,
                 'fileData': file_content,
-                'category': category,
+                'category': album_form.cleaned_data['category'],
             }
 
-            # Google Apps Script Web App URL
             script_url = 'https://script.google.com/macros/s/AKfycbwEkg3suGSECKezqgO_6j1P4pgzZn7tMNyqVvYQQjsqfFe7DZ5aA_ge4UoB0E1KXF64qQ/exec'
 
             try:
@@ -132,21 +157,23 @@ def upload_image_view(request):
 
                 if result.get('status') == 'success':
 
-                    image_url = result.get('url')
+                    # Save New Album or Update Existing Album
+                    saved_album = album_form.save()
 
-                    GalleryImage.objects.create(
-                        title=title,
-                        image_url=image_url,
-                        category=category,
-                        address=address,
-                    )
+                    # Save Photo Details
+                    image = form.save(commit=False)
+
+                    image.album = saved_album
+                    image.image_url = result.get('url')
+                    image.category = saved_album.category
+
+                    image.save()
 
                     messages.success(
                         request,
-                        'Photo uploaded successfully!'
+                        'Album details saved and photo uploaded successfully!'
                     )
 
-                    # Stay on Upload Page
                     return redirect('upload_image')
 
                 else:
@@ -165,12 +192,14 @@ def upload_image_view(request):
                     'Something went wrong while uploading the photo.'
                 )
 
-    else:
-
-        form = GalleryImageForm()
+    context = {
+        'form': form,
+        'album_form': album_form,
+        'albums': Album.objects.all().order_by('-created_at'),
+    }
 
     return render(
         request,
         'parlor/upload.html',
-        {'form': form}
+        context
     )

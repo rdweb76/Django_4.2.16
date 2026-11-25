@@ -1,72 +1,60 @@
-     // LIGHTBOX
 
-        const lightboxModal = document.getElementById('lightboxModal');
+// LIGHTBOX
 
-        const lightboxImg = document.getElementById('lightboxImg');
-
-        const lightboxCaption = document.getElementById('lightboxCaption');
-
-        const lightboxClose = document.getElementById('lightboxClose');
+const lightboxModal = document.getElementById('lightboxModal');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
 
 
-        function openLightbox(src, caption) {
+function openLightbox(src) {
 
-            lightboxImg.src = src;
+    lightboxImg.src = src;
+    lightboxImg.alt = 'Full image';
 
-            lightboxImg.alt = caption || 'Full image';
+    lightboxModal.classList.add('open');
 
-            lightboxCaption.textContent = caption || '';
-
-            lightboxModal.classList.add('open');
-
-            document.body.style.overflow = 'hidden';
-
-        }
+    document.body.style.overflow = 'hidden';
+}
 
 
-        function closeLightbox() {
+function closeLightbox() {
 
-            lightboxModal.classList.remove('open');
+    lightboxModal.classList.remove('open');
 
-            lightboxImg.src = '';
+    lightboxImg.src = '';
 
-            document.body.style.overflow = '';
-
-        }
-
-
-        document.addEventListener('click', (e) => {
-
-            const trigger = e.target.closest('[data-lightbox-src]');
-
-            if (trigger) {
-
-                openLightbox(
-                    trigger.dataset.lightboxSrc,
-                    trigger.dataset.lightboxCaption || ''
-                );
-
-                return;
-
-            }
-
-            if (e.target === lightboxModal) {
-                closeLightbox();
-            }
-
-        });
+    document.body.style.overflow = '';
+}
 
 
-        lightboxClose.addEventListener('click', closeLightbox);
+document.addEventListener('click', (e) => {
+
+    const trigger = e.target.closest('[data-lightbox-src]');
+
+    if (trigger) {
+
+        openLightbox(trigger.dataset.lightboxSrc);
+
+        return;
+    }
+
+    if (e.target === lightboxModal) {
+        closeLightbox();
+    }
+
+});
 
 
-        document.addEventListener('keydown', (e) => {
+lightboxClose.addEventListener('click', closeLightbox);
 
-            if (
-                e.key === 'Escape' &&
-                lightboxModal.classList.contains('open')
-            ) {
-                closeLightbox();
-            }
 
-        });
+document.addEventListener('keydown', (e) => {
+
+    if (
+        e.key === 'Escape' &&
+        lightboxModal.classList.contains('open')
+    ) {
+        closeLightbox();
+    }
+
+});

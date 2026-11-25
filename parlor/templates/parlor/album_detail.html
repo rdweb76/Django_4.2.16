@@ -1,0 +1,77 @@
+
+{% extends 'parlor/base.html' %}
+{% load static %}
+
+{% block title %}{{ album.name }} - Glam *&* Glow{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'parlor/css/index.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="section-padding gallery-section-bg album-detail-section">
+
+    <a href="{% url 'parlor_home' %}#gallery" class="btn-outline-gold album-back-btn">
+        Back to Gallery
+    </a>
+
+    <h2 class="heading gold-text">{{ album.name }}</h2>
+
+    <div class="gallery-grid">
+
+        {% for img in images %}
+
+            <div class="gallery-item">
+
+                <button
+                    type="button"
+                    class="gallery-thumb-btn"
+                    data-lightbox-src="{{ img.image_url }}"
+                    data-lightbox-caption="{{ img.get_category_display }}"
+                    aria-label="View photo">
+
+                    <img src="{{ img.image_url }}" alt="{{ album.name }}">
+
+                </button>
+
+                <div class="item-title">
+                    {{ img.get_category_display }}
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-gallery-msg">
+                No photos found in this album.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Album Details -->
+    <div class="album-details">
+
+        <h3>Album Details</h3>
+        
+        <p>
+            <strong>Address:</strong>
+            {{ album.address|default:"Not provided" }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ album.description|default:"Not provided" }}
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_script %}
+<script src="{% static 'parlor/js/index.js' %}"></script>
+{% endblock %}

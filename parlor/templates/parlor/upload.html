@@ -2,9 +2,10 @@
 {% extends 'parlor/base.html' %}
 {% load static %}
 
-{% block title %}Photo Upload Panel - Glam & Glow{% endblock %}
+{% block title %}Photo Upload Panel - Glam *&* Glow{% endblock %}
 
 {% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'parlor/css/upload.css' %}">
 {% endblock %}
 
@@ -12,7 +13,7 @@
 
 <section class="section-padding">
 
-    <h2 class="heading gold-text">Upload New Photo</h2>
+    <h2 class="heading gold-text">Album Management</h2>
 
     <div class="upload-card">
 
@@ -22,14 +23,76 @@
             {% endfor %}
         {% endif %}
 
-        <form method="POST" enctype="multipart/form-data">
-
+        <form method="POST" enctype="multipart/form-data" id="upload-form">
             {% csrf_token %}
 
-            {{ form.as_p }}
+            <h3>Select Existing Album</h3>
 
-            <button type="submit" class="btn-upload gold-bg">
-                Upload to Drive
+            <p>
+                <label for="album_selector">Search / Select Album:</label>
+
+                <select name="album" id="album_selector" style="width: 100%;">
+                    <option value="">-- Select or Create New Album --</option>
+
+                    {% for album in albums %}
+                        <option
+                            value="{{ album.id }}"
+                            data-name="{{ album.name }}"
+                            data-category="{{ album.category }}"
+                            data-address="{{ album.address }}"
+                            data-description="{{ album.description }}">
+                            {{ album.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </p>
+
+            <hr>
+
+            <h3>Album Details</h3>
+
+            <p>
+                {{ album_form.name.label_tag }}
+                {{ album_form.name }}
+                {{ album_form.name.errors }}
+            </p>
+
+            <p>
+                {{ album_form.category.label_tag }}
+                {{ album_form.category }}
+                {{ album_form.category.errors }}
+            </p>
+
+            <p>
+                {{ album_form.address.label_tag }}
+                {{ album_form.address }}
+                {{ album_form.address.errors }}
+            </p>
+
+            <p>
+                {{ album_form.description.label_tag }}
+                {{ album_form.description }}
+                {{ album_form.description.errors }}
+            </p>
+
+            <hr>
+
+            <h3>Upload Photo</h3>
+
+            <p>
+                {{ form.image_file.label_tag }}
+                {{ form.image_file }}
+                {{ form.image_file.errors }}
+            </p>
+
+            {{ form.non_field_errors }}
+            {{ album_form.non_field_errors }}
+
+            <button
+                type="submit"
+                name="upload_photo"
+                class="btn-upload gold-bg">
+                Upload Photo
             </button>
 
         </form>
@@ -38,4 +101,10 @@
 
 </section>
 
+{% endblock %}
+
+{% block extra_script %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="{% static 'parlor/js/upload.js' %}"></script>
 {% endblock %}
