@@ -1,8 +1,8 @@
-
+```django
 {% extends 'parlor/base.html' %}
 {% load static %}
 
-{% block title %}Home - Glam & Glow Royal Makeup Parlour{% endblock %}
+{% block title %}Home - Glam *&* Glow Royal Makeup Parlour{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'parlor/css/index.css' %}">
@@ -12,7 +12,9 @@
 
 <!-- HERO SECTION -->
 <section class="hero" id="home">
+
     <div class="hero-left">
+
         <h1 class="gold-text">Royal Makeup Parlour</h1>
 
         <p>
@@ -20,33 +22,39 @@
             and party looks crafted for your special moments.
         </p>
 
-        <div class="hero-buttons">
-            <a href="{% url 'book' %}" class="btn-outline-gold">
-                Book Appointment
-            </a>
-
-            <a href="#services" class="btn-solid-gold">
-                Explore Services
-            </a>
-        </div>
     </div>
 
     <div class="hero-right">
         <div class="royal-graphic">
-             <img src="{% static 'parlor/img/charu.jpg' %}"
-            {% comment %} <span class="royal-crown">👑</span>
-            <h2>Bridal Special</h2>
-            <p>Royal Glow & Styling</p> {% endcomment %}
-            class="hero-profile-photo">
+
+            <img
+                src="{% static 'parlor/img/charu.jpg' %}"
+                class="hero-profile-photo"
+                alt="Royal Makeup Parlour"
+            >
+
         </div>
     </div>
+
+    <div class="hero-buttons">
+
+        <a href="{% url 'book' %}" class="btn-outline-gold">
+            Book Appointment
+        </a>
+
+        <a href="#services" class="btn-solid-gold">
+            Explore Services
+        </a>
+
+    </div>
+
 </section>
 
 
 <!-- SERVICES SECTION -->
 <section class="section-padding" id="services">
 
-    <h2 class="heading gold-text">Services & Rate Card</h2>
+    <h2 class="heading gold-text">Services *&* Rate Card</h2>
 
     <div class="services-grid">
 
@@ -99,7 +107,7 @@
 
                 <div class="card-header-info">
                     <h3>Outfit Styling</h3>
-                    <span>Designer drapes & looks</span>
+                    <span>Designer drapes *&* looks</span>
                 </div>
 
                 <ul class="card-price-list">
@@ -165,7 +173,7 @@
                     <li>
                         <span class="service-name-wrap">
                             <span class="round-icon">💇</span>
-                            Hair & Styling
+                            Hair *&* Styling
                         </span>
                         <span class="price-tag">₹800+</span>
                     </li>
@@ -207,7 +215,7 @@
                     <li>
                         <span class="service-name-wrap">
                             <span class="round-icon">🌸</span>
-                            Mani & Pedi
+                            Mani *&* Pedi
                         </span>
                         <span class="price-tag">₹900+</span>
                     </li>
@@ -218,6 +226,7 @@
         </div>
 
     </div>
+
 </section>
 
 
@@ -228,50 +237,64 @@
 
     <div class="gallery-filters">
 
-        <a href="{% url 'parlor_home' %}#gallery"class="filter-btn {% if not selected_category %}active{% endif %}"> All</a>
-           
-        <a href="?category=Bridal#gallery"class="filter-btn {% if selected_category == 'Bridal' %}active{% endif %}">Bridal</a>
-        
-        <a href="?category=Engagement#gallery"class="filter-btn {% if selected_category == 'Engagement' %}active{% endif %}">Engagement</a>
-            
-        <a href="?category=Party#gallery"class="filter-btn {% if selected_category == 'Party' %}active{% endif %}">Party</a>
-        
-        <a href="?category=Outfit#gallery"class="filter-btn {% if selected_category == 'Outfit' %}active{% endif %}"> Outfit</a>
-           
-    </div>
-        
-    
-<div class="gallery-grid">
-
-    {% for album in albums %}
-
-        <a href="{% url 'album_detail' album.id %}" class="gallery-item">
-
-            {% with cover=album.images.first %}
-
-                {% if cover %}
-                    <img src="{{ cover.image_url }}" alt="{{ album.name }}">
-                {% endif %}
-
-            {% endwith %}
-
-            <div class="item-title">
-                {{ album.name }}
-                <span>({{ album.images.count }} Photos)</span>
-            </div>
-
+        <a href="{% url 'parlor_home' %}#gallery"
+           class="filter-btn {% if not selected_category %}active{% endif %}">
+            All
         </a>
 
-    {% empty %}
+        <a href="?category=Bridal#gallery"
+           class="filter-btn {% if selected_category == 'Bridal' %}active{% endif %}">
+            Bridal
+        </a>
 
-        <p class="empty-gallery-msg">
-            No albums found in this category.
-        </p>
+        <a href="?category=Engagement#gallery"
+           class="filter-btn {% if selected_category == 'Engagement' %}active{% endif %}">
+            Engagement
+        </a>
 
-    {% endfor %}
+        <a href="?category=Party#gallery"
+           class="filter-btn {% if selected_category == 'Party' %}active{% endif %}">
+            Party
+        </a>
 
-</div>
+        <a href="?category=Outfit#gallery"
+           class="filter-btn {% if selected_category == 'Outfit' %}active{% endif %}">
+            Outfit
+        </a>
 
+    </div>
+
+
+    <div class="gallery-grid">
+
+        {% for album in albums %}
+
+            <a href="{% url 'album_detail' album.id %}" class="gallery-item">
+
+                {% with cover=album.images.first %}
+
+                    {% if cover %}
+                        <img src="{{ cover.image_url }}" alt="{{ album.name }}">
+                    {% endif %}
+
+                {% endwith %}
+
+                <div class="item-title">
+                    {{ album.name }}
+                    <span>({{ album.images.count }} Photos)</span>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p class="empty-gallery-msg">
+                No albums found in this category.
+            </p>
+
+        {% endfor %}
+
+    </div>
 
 </section>
 
@@ -281,3 +304,4 @@
 {% block extra_script %}
 <script src="{% static 'parlor/js/index.js' %}"></script>
 {% endblock %}
+```
