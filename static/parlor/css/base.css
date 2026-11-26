@@ -637,6 +637,24 @@ nav ul li a.active {
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
 }
 
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--accent-border);
+    border-radius: 50%;
+    background: var(--bg-card);
+    color: var(--accent-main);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 2001;
+}
+
 .lightbox-close:hover {
     background: var(--pill-gradient);
     color: var(--accent-dark-text);
