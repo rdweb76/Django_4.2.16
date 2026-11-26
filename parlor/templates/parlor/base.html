@@ -57,15 +57,18 @@
                     <li>
                         <a href="{% url 'upload_image' %}"class="nav-link {% if request.resolver_match.url_name == 'upload_image' %}active{% endif %}">Upload Photo </a>   
                     </li>
+
+                        {% if request.user.is_authenticated and request.user.is_staff %}
                     <li class="mobile-logout-form">
-    <form method="POST" action="{% url 'admin_logout' %}">
-        {% csrf_token %}
-        <button type="submit" class="theme-switcher-btn logout-btn">
-            Logout
-        </button>
-    </form>
-</li>
+                        <form method="POST" action="{% url 'admin_logout' %}">
+                             {% csrf_token %}
+                              <button type="submit" class="theme-switcher-btn logout-btn"> Logout </button>
+                        </form>
+                    </li>
+                        {% endif %}
+
                 </ul>
+
             </nav>
 
 
