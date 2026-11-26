@@ -54,9 +54,15 @@
                         <a href="{% url 'book' %}"class="nav-link {% if request.resolver_match.url_name == 'book' %}active{% endif %}">Booking </a>
                     </li>
 
+                    {% if request.user.is_authenticated and request.user.is_staff %}
                     <li>
-                        <a href="{% url 'upload_image' %}"class="nav-link {% if request.resolver_match.url_name == 'upload_image' %}active{% endif %}">Upload Photo </a>   
+                        <a href="{% url 'upload_image' %}" class="nav-link {% if request.resolver_match.url_name == 'upload_image' %}active{% endif %}"> Divya </a>
                     </li>
+                    {% else %}
+                    <li>
+                        <a href="{% url 'admin_login' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_login' %}active{% endif %}"> Login </a>
+                    </li>
+                {% endif %}
 
                         {% if request.user.is_authenticated and request.user.is_staff %}
                     <li class="mobile-logout-form">
