@@ -1,0 +1,243 @@
+
+/* ==============================
+   Skills Management
+============================== */
+
+.skills-manage-section {
+    width: 100%;
+    min-height: 75vh;
+    padding: 60px 20px;
+}
+
+.skills-manage-container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* Heading */
+
+.skills-manage-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.skills-manage-heading h2 {
+    font-size: 32px;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.skills-manage-heading h2 span {
+    color: var(--accent-color);
+}
+
+.skills-manage-heading p {
+    color: var(--secondary-text);
+    font-size: 15px;
+}
+
+/* Boxes */
+
+.skill-manage-box {
+    background: var(--header-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.skill-manage-box h3 {
+    color: var(--text-color);
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+/* Form */
+
+.skills-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.skills-form-group label {
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.skills-form-group input,
+.skills-form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.skills-form-group input:focus,
+.skills-form-group select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+/* Add Button */
+
+.skill-submit-btn {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent-color);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.skill-submit-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* Existing Skills */
+
+.skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.skill-item {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-color);
+    min-width: 0;
+}
+
+.skill-item strong {
+    display: block;
+    color: var(--text-color);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.skill-item p {
+    color: var(--secondary-text);
+    font-size: 14px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Edit and Delete */
+
+.skill-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.skill-edit-link,
+.skill-delete-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.skill-edit-link {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+.skill-edit-link:hover {
+    opacity: 0.8;
+}
+
+.skill-delete-btn {
+    border: none;
+    background: #dc3545;
+    color: #fff;
+}
+
+.skill-delete-btn:hover {
+    background: #b52a37;
+}
+
+.skill-empty-message {
+    grid-column: 1 / -1;
+    color: var(--secondary-text);
+    text-align: center;
+    padding: 20px;
+}
+
+/* Back Button */
+
+.skill-back-link {
+    display: inline-block;
+    padding: 11px 22px;
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.skill-back-link:hover {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .skills-manage-section {
+        padding: 35px 15px;
+    }
+
+    .skill-manage-box {
+        padding: 20px;
+    }
+
+    .skills-manage-heading h2 {
+        font-size: 26px;
+    }
+
+    .skill-list {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-manage-box h3 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .skill-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .skill-edit-link,
+    .skill-delete-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'myapp',
+    'portfolio',
     'parlor',
 ]
 
@@ -135,3 +135,19 @@ SESSION_COOKIE_AGE = 60 * 60 * 24 * 30
 
 # Do not expire session when browser is closed
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+
+
+# ==============================
+# Gmail Email Configuration
+# ==============================
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = 'rajatk1852000@gmail.com'
+EMAIL_HOST_PASSWORD = 'snlkavqvxatxkezn'
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER

@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Portfolio Login{% endblock %}
+
+{% block content %}
+
+<section class="portfolio-login-section">
+
+    <div class="portfolio-login-card">
+
+        <div class="login-heading">
+            <h2>Portfolio <span>Login</span></h2>
+            <p>Login to manage your portfolio</p>
+        </div>
+
+        {% if error %}
+            <p class="login-error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="login-field">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter username"
+                    required
+                >
+            </div>
+
+            <div class="login-field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="portfolio-login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <a href="{% url 'portfolio_home' %}" class="back-home-link">
+            Back to Home
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

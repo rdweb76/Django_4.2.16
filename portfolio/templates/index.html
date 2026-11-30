@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}My Portfolio | Home{% endblock %}
+
+{% block content %}
+
+<!-- ==============================
+     Hero Section
+============================== -->
+
+<section id="home" class="hero-section">
+    <div class="hero-container">
+
+        <div class="hero-content">
+            <h1>Hello, I'm <span>Rajat Kumar</span></h1>
+
+            <h2>Python Django Developer</h2>
+
+            <p>
+                I am a passionate Python Django developer who enjoys
+                building web applications and learning new technologies.
+            </p>
+
+            <a href="#projects" class="hero-btn">View My Work</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="{% static 'portfolio/images/profilePhoto/profilephoto.jpeg' %}"
+                 alt="My Profile Photo">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==============================
+     About Me Section
+============================== -->
+
+<section id="about" class="about-section">
+
+    <div class="about-container">
+
+        <div class="about-heading">
+            <h2>About <span>Me</span></h2>
+            <p>Get to know more about me</p>
+        </div>
+
+        <div class="about-content">
+
+            <div class="about-description">
+
+                <h3>Who Am I?</h3>
+
+                <p>
+                    I am a passionate Python Django developer who enjoys
+                    creating modern, responsive and user-friendly websites.
+                </p>
+
+                <p>
+                    My goal is to build useful web applications and
+                    deliver clean, efficient and meaningful solutions.
+                </p>
+
+            </div>
+
+            <div class="about-details">
+
+                <div class="about-card">
+                    <span class="about-icon">💻</span>
+                    <div>
+                        <h4>Role</h4>
+                        <p>Python Django Developer</p>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <span class="about-icon">🎯</span>
+                    <div>
+                        <h4>Focus</h4>
+                        <p>Backend Development & Web Development</p>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <span class="about-icon">🗄️</span>
+                    <div>
+                        <h4>Database</h4>
+                        <p>MySQL, SQLite</p>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <span class="about-icon">🚀</span>
+                    <div>
+                        <h4>Availability</h4>
+                        <p>Available for Internship Opportunities</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     Technical Skills Section
+============================== -->
+
+<section id="skills" class="skills-section">
+
+    <div class="skills-container">
+
+        <div class="skills-heading">
+            <h2>Technical <span>Skills</span></h2>
+            <p>Technologies and tools I work with</p>
+        </div>
+
+        <div class="skills-grid">
+
+            {% for skill in skills %}
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        {% if skill.icon %}
+                            <img src="{% static skill.icon %}"
+                                 alt="{{ skill.name }}">
+                        {% endif %}
+                    </div>
+
+                    <h3>{{ skill.name }}</h3>
+
+                    <p>{{ skill.duration }}</p>
+
+                </div>
+
+            {% empty %}
+
+                <p>No skills added yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     Featured Projects Section
+============================== -->
+
+<section id="projects" class="projects-section">
+
+    <div class="projects-container">
+
+        <div class="projects-heading">
+            <h2>Featured <span>Projects</span></h2>
+            <p>Some of my recent work and projects</p>
+        </div>
+
+        <div class="projects-grid">
+
+            {% for project in projects %}
+
+                <div class="project-card">
+
+                    <div class="project-image">
+                        {% if project.image %}
+                            <img src="{{ project.image.url }}"
+                                 alt="{{ project.name }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="project-content">
+
+                        <h3>{{ project.name }}</h3>
+
+                        <p>{{ project.description }}</p>
+
+                        <div class="project-links">
+
+                            {% if project.live_demo_url %}
+                                <a href="{{ project.live_demo_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Live Demo
+                                </a>
+                            {% endif %}
+
+                            {% if project.github_url %}
+                                <a href="{{ project.github_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    GitHub Code
+                                </a>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>No projects added yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     Contact Section
+============================== -->
+
+<section id="contact" class="contact-section">
+
+    <div class="contact-container">
+
+        <div class="contact-heading">
+
+            <h2>Let's <span>Work Together</span></h2>
+
+            <h3>Need a Website for Your Business?</h3>
+
+            <p>
+                Looking for a professional website for your business,
+                portfolio, or personal brand? I can help you build a
+                modern, responsive, and user-friendly website tailored
+                to your needs.
+            </p>
+
+        </div>
+
+        <div class="contact-form-container">
+
+            <div class="contact-form-heading">
+
+                <h3>Get in Touch</h3>
+
+                <p>
+                    Have a project in mind? Fill out the form below
+                    and let's discuss how we can bring your ideas
+                    to life.
+                </p>
+
+            </div>
+
+            <form method="POST"
+                  action="{% url 'portfolio_contact' %}"
+                  class="contact-form">
+
+                {% csrf_token %}
+
+                <div class="contact-form-group">
+                    <label for="contact-name">Your Name</label>
+
+                    <input type="text"
+                           id="contact-name"
+                           name="name"
+                           placeholder="Enter your name"
+                           required>
+                </div>
+
+                <div class="contact-form-group">
+                    <label for="contact-email">Your Email</label>
+
+                    <input type="email"
+                           id="contact-email"
+                           name="email"
+                           placeholder="Enter your email address"
+                           required>
+                </div>
+
+                <div class="contact-form-group">
+                    <label for="contact-subject">Subject</label>
+
+                    <input type="text"
+                           id="contact-subject"
+                           name="subject"
+                           placeholder="Enter subject"
+                           required>
+                </div>
+
+                <div class="contact-form-group">
+                    <label for="contact-message">Your Message</label>
+
+                    <textarea id="contact-message"
+                              name="message"
+                              placeholder="Tell me about your project..."
+                              rows="6"
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

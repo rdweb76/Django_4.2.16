@@ -1,0 +1,101 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Manage Projects{% endblock %}
+
+{% block content %}
+
+<section class="projects-manage-section">
+
+    <div class="projects-manage-container">
+
+        <div class="projects-manage-heading">
+            <h2>Manage <span>Projects</span></h2>
+            <p>Add and delete your portfolio projects.</p>
+        </div>
+
+        <!-- Add Project -->
+        <div class="project-manage-box" id="add-project">
+
+            <h3>Add Project</h3>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="project-form-group">
+                    <label>Project Name</label>
+                    <input type="text" name="name" placeholder="Enter project name" required>
+                </div>
+
+                <div class="project-form-group">
+                    <label>Project Image</label>
+                    <input type="file" name="image" accept="image/*">
+                </div>
+
+                <div class="project-form-group">
+                    <label>Description</label>
+                    <textarea name="description" placeholder="Enter project description" required></textarea>
+                </div>
+
+                <div class="project-form-group">
+                    <label>Live Demo URL</label>
+                    <input type="url" name="live_demo_url" placeholder="Enter live demo URL">
+                </div>
+
+                <div class="project-form-group">
+                    <label>GitHub URL</label>
+                    <input type="url" name="github_url" placeholder="Enter GitHub URL">
+                </div>
+
+                <button type="submit" class="project-submit-btn">
+                    Add Project
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Delete Projects -->
+        <div class="project-manage-box" id="delete-project">
+
+            <h3>Delete Projects</h3>
+
+            <div class="project-list">
+
+                {% for project in projects %}
+
+                <div class="project-item">
+
+                    <strong>{{ project.name }}</strong>
+
+                    <form method="POST"
+                          action="{% url 'portfolio_project_delete' project.id %}"
+                          onsubmit="return confirm('Are you sure you want to delete this project?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="project-delete-btn">
+                            Delete Project
+                        </button>
+
+                    </form>
+
+                </div>
+
+                {% empty %}
+
+                <p class="project-empty-message">
+                    No projects available to delete.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

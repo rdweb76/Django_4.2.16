@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Skills{% endblock %}
+
+{% block content %}
+
+<section class="skills-manage-section">
+
+    <div class="skills-manage-container">
+
+        <div class="skills-manage-heading">
+            <h2>Manage <span>Skills</span></h2>
+            <p>Add and delete your technical skills.</p>
+        </div>
+
+        <!-- Add Skill -->
+        <div class="skill-manage-box">
+
+            <h3>Add New Skill</h3>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="skills-form-group">
+                    <label for="name">Skill Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter skill name" required>
+                </div>
+
+                <div class="skills-form-group">
+                    <label for="icon">Select Skill Icon</label>
+
+                    <select id="icon" name="icon">
+                        <option value="">Select Icon</option>
+                        <option value="portfolio/images/skill/python.svg">Python</option>
+                        <option value="portfolio/images/skill/django.svg">Django</option>
+                        <option value="portfolio/images/skill/html5.svg">HTML5</option>
+                        <option value="portfolio/images/skill/css3.svg">CSS3</option>
+                        <option value="portfolio/images/skill/javascript.svg">JavaScript</option>
+                        <option value="portfolio/images/skill/php.svg">PHP</option>
+                        <option value="portfolio/images/skill/laravel.svg">Laravel</option>
+                        <option value="portfolio/images/skill/bootstrap.svg">Bootstrap</option>
+                        <option value="portfolio/images/skill/jquery.svg">jQuery</option>
+                    </select>
+                </div>
+
+                <div class="skills-form-group">
+                    <label for="duration">Skill Description</label>
+                    <input type="text" id="duration" name="duration"
+                           placeholder="Enter skill description">
+                </div>
+
+                <button type="submit" class="skill-submit-btn">
+                    Add Skill
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Existing Skills -->
+        <div class="skill-manage-box">
+
+            <h3>Existing Skills</h3>
+
+            <div class="skill-list">
+
+                {% for skill in skills %}
+
+                <div class="skill-item">
+
+                    <strong>{{ skill.name }}</strong>
+
+                    <p>{{ skill.duration }}</p>
+
+                    <div class="skill-actions">
+
+                        <form method="POST"
+                              action="{% url 'portfolio_skill_delete' skill.id %}"
+                              onsubmit="return confirm('Are you sure you want to delete this skill?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="skill-delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <p class="skill-empty-message">No skills added yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
