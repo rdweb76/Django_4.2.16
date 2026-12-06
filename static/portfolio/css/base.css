@@ -111,10 +111,9 @@ a {
     align-items: center;
     gap: 12px;
 }
-
 .header-logo {
-    width: 45px;
-    height: 45px;
+    width: 180px;
+    height: 140px;
     object-fit: contain;
 }
 

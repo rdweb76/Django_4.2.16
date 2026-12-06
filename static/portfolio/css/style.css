@@ -427,10 +427,10 @@ main,
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    grid-template-columns: repeat(6, 150px);
+    justify-content: center;
+    gap: 15px;
 }
-
 
 /* Skill Card */
 
@@ -442,11 +442,18 @@ main,
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: var(--header-bg);
     border: 1px solid var(--border-color);
     border-radius: 18px;
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
-    transition: 0.3s ease;
+}
+.skill-card {
+    width: 150px;
+    min-height: 170px;
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .skill-card:hover {
@@ -466,7 +473,7 @@ main,
     justify-content: center;
     margin-bottom: 18px;
     border-radius: 16px;
-    background: var(--hover-bg);
+    background: transparent;
     font-size: 30px;
 }
 
@@ -487,7 +494,7 @@ main,
 
 
 /* ==============================
-   Featured Projects Section
+   Personal Projects Section
 ============================== */
 
 .projects-section {
