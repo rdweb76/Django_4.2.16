@@ -9,31 +9,19 @@
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
-    z-index: auto;
+    z-index: 1000;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
 }
 
-
-/* =====================================
-   NAVBAR CONTAINER
-===================================== */
-
 .navbar-container {
-    width: 100%;
     max-width: 1200px;
     margin: auto;
     padding: 0 25px;
     min-height: 65px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-
-
-/* =====================================
-   NAVBAR LOGO
-===================================== */
 
 .navbar-logo {
     font-size: 24px;
@@ -41,21 +29,11 @@
     color: var(--accent-color);
 }
 
-
-/* =====================================
-   NAVBAR MENU
-===================================== */
-
 .navbar-menu {
     display: flex;
     align-items: center;
     gap: 30px;
 }
-
-
-/* =====================================
-   NAVBAR LINKS
-===================================== */
 
 .navbar-links {
     display: flex;
@@ -68,11 +46,7 @@
     color: var(--text-color);
     font-size: 16px;
     position: relative;
-    transition: color 0.3s ease;
-}
-
-.navbar-links a:hover {
-    color: var(--accent-color);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 .navbar-links a::before {
@@ -82,6 +56,127 @@
     bottom: -15px;
     left: -15px;
     right: -15px;
+}
+
+.navbar-links a:hover {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--secondary-text);
+}
+
+
+/* =====================================
+   ACTIVE LINK ANIMATION
+===================================== */
+
+.navbar-links a.active {
+    color: var(--accent-color);
+    background: transparent;
+    border-radius: 0;
+
+    animation: purpleSlideGlow 0.6s ease forwards;
+}
+
+/* Purple Glow Animation */
+
+@keyframes purpleSlideGlow {
+    0% {
+        text-shadow: 0 0 0 transparent;
+        filter: brightness(1);
+    }
+
+    50% {
+        text-shadow:
+            0 0 5px var(--accent-color),
+            0 0 12px var(--accent-color);
+        filter: brightness(1.5);
+    }
+
+    100% {
+        text-shadow:
+            0 0 5px var(--accent-color),
+            0 0 12px var(--accent-color);
+        filter: brightness(1);
+    }
+}
+
+/* Golden Animated Underline */
+
+.navbar-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+
+    width: 100%;
+    height: 2px;
+    border-radius: 5px;
+
+    background: #FFD700;
+
+    box-shadow:
+        0 0 3px rgba(255, 215, 0, 0.35);
+
+    transform: scaleX(0);
+    transform-origin: center;
+
+    animation: goldenUnderline 0.4s ease 0.6s forwards;
+}
+
+@keyframes goldenUnderline {
+   from {
+        transform: translateX(-50%) scaleX(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) scaleX(1);
+        opacity: 1;
+    }
+}
+
+
+/* =====================================
+   HAMBURGER MENU
+===================================== */
+
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    width: 30px;
+    height: 30px;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.navbar-toggle span {
+    display: block;
+    width: 26px;
+    height: 3px;
+
+    background: var(--text-color);
+    border-radius: 5px;
+
+    transition: all 0.3s ease;
+}
+
+/* Hamburger to Cross */
+
+.navbar-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.navbar-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 
@@ -109,7 +204,6 @@
     transition: background 0.3s ease;
 }
 
-
 /* Theme Slider */
 
 .theme-slider {
@@ -130,13 +224,11 @@
     transition: left 0.35s ease;
 }
 
-
 /* Theme Icon */
 
 .theme-slider-icon {
     font-size: 19px;
 }
-
 
 /* Theme Label */
 
@@ -155,7 +247,6 @@
     text-shadow: 0 0 2px var(--text-color);
 }
 
-
 /* Dark Theme Position */
 
 [data-theme="dark"] .theme-slider {
@@ -165,7 +256,6 @@
 [data-theme="dark"] .theme-label {
     left: 4px;
 }
-
 
 /* Light Theme Position */
 
@@ -177,85 +267,8 @@
     left: 42px;
 }
 
-
 /* Theme Toggle Hover */
 
 .theme-toggle:hover {
     border-color: var(--accent-color);
-}
-
-
-/* =====================================
-   HAMBURGER MENU
-===================================== */
-
-.navbar-toggle {
-    display: none;
-
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-
-    width: 30px;
-    height: 30px;
-
-    background: transparent;
-    border: none;
-
-    cursor: pointer;
-    z-index: 1001;
-}
-
-
-/* Hamburger Lines */
-
-.navbar-toggle span {
-    width: 26px;
-    height: 3px;
-
-    background: var(--text-color);
-    border-radius: 5px;
-
-    transition: all 0.3s ease;
-}
-
-
-/* =====================================
-   HAMBURGER TO CROSS
-===================================== */
-
-.navbar-toggle.active span:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
-}
-
-.navbar-toggle.active span:nth-child(2) {
-    opacity: 0;
-}
-
-.navbar-toggle.active span:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
-}
-
-/* Navigation Link Hover Glow */
-
-.navbar-links a:hover {
-    color: var(--accent-color);
-    text-shadow:
-        /* 20px 2px 10px var(--accent-color), */
-        0 0 10px var(--secondary-text);
-    transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-
-/* Active Navigation Link Glow */
-
-.navbar-links a.active {
-    color: var(--accent-color);
-    background: transparent;
-    border-radius: 0;
-
-    text-shadow:
-        0 0 5px var(--accent-color),
-        0 0 12px var(--accent-color),
-        0 0 20px var(--accent-color);
 }

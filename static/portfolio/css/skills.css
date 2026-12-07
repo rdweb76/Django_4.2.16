@@ -15,32 +15,48 @@
     margin: auto;
 }
 
-.skills-section .section-title {
+/* Skills Heading */
+
+.skills-heading {
     text-align: center;
-    font-size: 36px;
-    color: var(--text-color);
-    margin-bottom: 50px;
+    margin-bottom: 45px;
 }
 
-.skills-section .section-title span {
+.skills-heading h2 {
+    font-size: 36px;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.skills-heading h2 span {
     color: var(--accent-color);
+}
+
+.skills-heading p {
+    font-size: 16px;
+    color: var(--secondary-text);
 }
 
 /* Skills Grid */
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
 }
 
+/* Skill Card */
+
 .skill-card {
-    padding: 25px 20px;
+    min-width: 0;
+    padding: 25px 12px;
     text-align: center;
+
     border-radius: 15px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-color);
     backdrop-filter: blur(12px);
+
     transition: 0.3s ease;
 }
 
@@ -50,20 +66,83 @@
     box-shadow: 0 8px 25px rgba(170, 100, 220, 0.15);
 }
 
-.skill-card i {
-    font-size: 42px;
-    color: var(--accent-color);
-    margin-bottom: 15px;
+/* Skill Icon */
+
+.skill-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
+.skill-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Skill Name */
+
 .skill-card h3 {
-    font-size: 19px;
+    font-size: 17px;
     color: var(--text-color);
     margin-bottom: 10px;
+    overflow-wrap: anywhere;
 }
+
+/* Skill Duration */
 
 .skill-card p {
     font-size: 14px;
     color: var(--secondary-text);
     line-height: 1.6;
+}
+
+/* ==============================
+   Tablet - 4 Cards
+============================== */
+
+@media (max-width: 1024px) {
+
+    .skills-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+/* ==============================
+   Mobile - 2 Cards
+============================== */
+
+@media (max-width: 600px) {
+
+    .skills-section {
+        padding: 60px 15px;
+    }
+
+    .skills-heading h2 {
+        font-size: 30px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .skill-card {
+        padding: 20px 10px;
+    }
+
+    .skill-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .skill-card h3 {
+        font-size: 16px;
+    }
+
 }

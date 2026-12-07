@@ -92,8 +92,6 @@ html[data-theme="light"] .flower-animation {
     z-index: 2;
 }
 
-.navbar { z-index: 1000; }
-
 /* Sky Background Animation */
 .sky-animation {
     position: fixed;
