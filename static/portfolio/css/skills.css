@@ -1,0 +1,69 @@
+
+/* ==============================
+   Technical Skills Section
+============================== */
+
+.skills-section {
+    width: 100%;
+    padding: 80px 25px;
+    position: relative;
+}
+
+.skills-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.skills-section .section-title {
+    text-align: center;
+    font-size: 36px;
+    color: var(--text-color);
+    margin-bottom: 50px;
+}
+
+.skills-section .section-title span {
+    color: var(--accent-color);
+}
+
+/* Skills Grid */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px;
+}
+
+.skill-card {
+    padding: 25px 20px;
+    text-align: center;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent-color);
+    box-shadow: 0 8px 25px rgba(170, 100, 220, 0.15);
+}
+
+.skill-card i {
+    font-size: 42px;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    font-size: 19px;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    font-size: 14px;
+    color: var(--secondary-text);
+    line-height: 1.6;
+}

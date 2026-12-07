@@ -1,0 +1,104 @@
+
+/* ==============================
+   About Section
+============================== */
+
+.about-section {
+    width: 100%;
+    padding: 80px 25px;
+    position: relative;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* About Content */
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    color: var(--text-color);
+    margin-bottom: 25px;
+}
+
+.about-content h2 span {
+    color: var(--accent-color);
+}
+
+.about-description {
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+}
+
+.about-description p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--secondary-text);
+    margin-bottom: 15px;
+}
+
+.about-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* About Cards */
+
+.about-card-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.about-card {
+    padding: 25px 20px;
+    text-align: center;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-color);
+    box-shadow: 0 8px 25px rgba(170, 100, 220, 0.15);
+}
+
+.about-card h3 {
+    font-size: 18px;
+    color: var(--accent-color);
+    margin-bottom: 12px;
+}
+
+.about-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--secondary-text);
+}
+
+/* About Section Heading */
+
+.about-section .section-title {
+    text-align: center;
+    font-size: 36px;
+    color: var(--text-color);
+    margin-bottom: 50px;
+}
+
+.about-section .section-title span {
+    color: var(--accent-color);
+}

@@ -8,9 +8,26 @@
 
     <title>{% block title %}My Portfolio{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'portfolio/css/base.css' %}">
-    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
-    <link rel="stylesheet" href="{% static 'portfolio/css/media.css' %}">
+    <!-- Base CSS Files -->
+<link rel="stylesheet" href="{% static 'portfolio/css/theme.css' %}">
+<link rel="stylesheet" href="{% static 'portfolio/css/header.css' %}">
+<link rel="stylesheet" href="{% static 'portfolio/css/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'portfolio/css/footer-base.css' %}">
+
+<!-- Effects CSS -->
+<link rel="stylesheet" href="{% static 'portfolio/css/effects.css' %}">
+
+<!-- Section CSS -->
+<link rel="stylesheet" href="{% static 'portfolio/css/hero.css' %}">
+<link rel="stylesheet" href="{% static 'portfolio/css/about.css' %}">
+<link rel="stylesheet" href="{% static 'portfolio/css/skills.css' %}">
+<link rel="stylesheet" href="{% static 'portfolio/css/projects.css' %}">
+<link rel="stylesheet" href="{% static 'portfolio/css/contact.css' %}">
+<link rel="stylesheet" href="{% static 'portfolio/css/footer.css' %}">
+
+<!-- Responsive CSS -->
+<link rel="stylesheet" href="{% static 'portfolio/css/responsive.css' %}">
+
 
     {% block extra_css %}{% endblock %}
 

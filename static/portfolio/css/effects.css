@@ -1,0 +1,217 @@
+/* Glowing Dots Theme Colors */
+:root {
+    --flower-color-1: #d6a6ff;
+    --flower-color-2: #a855f7;
+    --flower-glow: rgba(190, 100, 255, 0.65);
+    --flower-dot: #d6a6ff;
+}
+
+[data-theme="light"] {
+    --flower-color-1: #ff9ecf;
+    --flower-color-2: #fbbf24;
+    --flower-glow: rgba(255, 150, 190, 0.65);
+    --flower-dot: #ec70b5;
+}
+
+/* Global Floating Bubbles Animation */
+main { position: relative; }
+
+.flower-animation {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+html[data-theme="dark"] .flower-animation {
+    opacity: 0;
+    visibility: hidden;
+}
+
+html[data-theme="light"] .flower-animation {
+    opacity: 1;
+    visibility: visible;
+}
+
+.floating-dots { position: absolute; inset: 0; }
+.flower-animation-back { z-index: 0; }
+.flower-animation-middle { z-index: 3; }
+.flower-animation-front { z-index: 1001; }
+
+.glow-dot {
+    position: absolute;
+    bottom: -20px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--flower-dot);
+    box-shadow: 0 0 12px var(--flower-glow);
+}
+
+.flower-animation-back .glow-dot,
+.flower-animation-middle .glow-dot {
+    animation: floatStop 9s linear infinite;
+}
+
+.flower-animation-front .glow-dot {
+    animation: floatCross 12s linear infinite;
+}
+
+.dot-1 { left: 10%; animation-delay: 0s; animation-duration: 10s; }
+.dot-2 { left: 35%; animation-delay: 3.7s; animation-duration: 13s; }
+.dot-3 { left: 60%; animation-delay: 1.2s; animation-duration: 11s; }
+.dot-4 { left: 85%; animation-delay: 6.5s; animation-duration: 15s; }
+.dot-5 { left: 20%; animation-delay: 2.1s; animation-duration: 12s; }
+.dot-6 { left: 45%; animation-delay: 5.2s; animation-duration: 9s; }
+.dot-7 { left: 70%; animation-delay: 0.8s; animation-duration: 14s; }
+.dot-8 { left: 92%; animation-delay: 4.3s; animation-duration: 11s; }
+
+.dot-2, .dot-3 {
+    width: 11px;
+    height: 11px;
+}
+
+@keyframes floatStop {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    15% { opacity: 1; }
+    75% { opacity: 0.8; }
+    100% { transform: translateY(-70vh) scale(1.3); opacity: 0; }
+}
+
+@keyframes floatCross {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+}
+
+/* Page layering */
+.site-header, main, .site-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.navbar { z-index: 1000; }
+
+/* Sky Background Animation */
+.sky-animation {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.night-sky, .morning-sky {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.96);
+    transition: opacity 1s ease, transform 1s ease, visibility 0s linear 1s;
+}
+
+html[data-theme="dark"] .night-sky,
+html[data-theme="light"] .morning-sky {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    transition: opacity 1s ease, transform 1s ease, visibility 0s;
+}
+
+/* Night Stars */
+.sky-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8);
+    animation: twinkle 2s infinite ease-in-out alternate;
+}
+
+.star-1  { top: 12%; left: 15%; animation-delay: 0s; }
+.star-2  { top: 25%; left: 35%; animation-delay: 0.5s; }
+.star-3  { top: 18%; left: 65%; animation-delay: 1s; }
+.star-4  { top: 40%; left: 85%; animation-delay: 1.5s; }
+.star-5  { top: 55%; left: 20%; animation-delay: 0.8s; }
+.star-6  { top: 70%; left: 45%; animation-delay: 1.2s; }
+.star-7  { top: 80%; left: 75%; animation-delay: 0.3s; }
+.star-8  { top: 35%; left: 55%; animation-delay: 1.7s; }
+.star-9  { top: 90%; left: 10%; animation-delay: 0.6s; }
+.star-10 { top: 8%; left: 90%; animation-delay: 1.4s; }
+.star-11 { top: 62%; left: 92%; animation-delay: 0.9s; }
+.star-12 { top: 48%; left: 5%; animation-delay: 1.8s; }
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* Morning Sun */
+.sun {
+    position: absolute;
+    top: calc(12% + 100px);
+    right: calc(12% + 100px);
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9c4, #ffbf47);
+    box-shadow: 0 0 35px 12px rgba(255, 190, 70, 0.35);
+    animation: sunGlow 4s ease-in-out infinite alternate;
+}
+
+.sun-rays {
+    position: absolute;
+    top: calc(12% + 75px);
+    right: calc(12% + 75px);
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 190, 70, 0.35);
+    animation: sunRotate 25s linear infinite;
+}
+
+@keyframes sunGlow {
+    from { box-shadow: 0 0 25px 8px rgba(255, 190, 70, 0.25); }
+    to { box-shadow: 0 0 45px 18px rgba(255, 190, 70, 0.45); }
+}
+
+@keyframes sunRotate { to { transform: rotate(360deg); } }
+
+/* Smooth Glass Effect Cards */
+html[data-theme="dark"] .about-description,
+html[data-theme="dark"] .about-card,
+html[data-theme="dark"] .skill-card,
+html[data-theme="dark"] .project-card,
+html[data-theme="dark"] .contact-form-container {
+    background-color: rgba(25, 20, 45, 0.48);
+}
+
+html[data-theme="light"] .about-description,
+html[data-theme="light"] .about-card,
+html[data-theme="light"] .skill-card,
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .contact-form-container {
+    background-color: rgba(255, 255, 255, 0.48);
+}
+
+.about-description,
+.about-card,
+.skill-card,
+.project-card,
+.contact-form-container {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: background-color 0.8s ease, border-color 0.8s ease,
+                box-shadow 0.8s ease, backdrop-filter 0.8s ease;
+}
+
+html[data-theme="light"] .flower-animation {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1001;
+}

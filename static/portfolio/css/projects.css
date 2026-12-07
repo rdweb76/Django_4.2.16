@@ -1,0 +1,111 @@
+
+/* ==============================
+   Projects Section
+============================== */
+
+.projects-section {
+    width: 100%;
+    padding: 80px 25px;
+    position: relative;
+}
+
+.projects-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.projects-section .section-title {
+    text-align: center;
+    font-size: 36px;
+    color: var(--text-color);
+    margin-bottom: 50px;
+}
+
+.projects-section .section-title span {
+    color: var(--accent-color);
+}
+
+/* Projects Grid */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    overflow: hidden;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent-color);
+    box-shadow: 0 8px 25px rgba(170, 100, 220, 0.15);
+}
+
+/* Project Image */
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Project Content */
+
+.project-content {
+    padding: 22px;
+}
+
+.project-content h3 {
+    font-size: 21px;
+    color: var(--text-color);
+    margin-bottom: 12px;
+}
+
+.project-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--secondary-text);
+    margin-bottom: 15px;
+}
+
+/* Project Technologies */
+
+.project-technologies {
+    font-size: 14px;
+    color: var(--accent-color);
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+/* Project Buttons */
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.project-links a {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 25px;
+    background: var(--accent-color);
+    color: #17121d;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.project-links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(170, 100, 220, 0.25);
+}

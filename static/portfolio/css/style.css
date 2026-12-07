@@ -637,6 +637,10 @@ main,
     .projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .skills-grid {
+        grid-template-columns: repeat(4, 100px);
+    }
 }
 
 @media (max-width: 600px) {
@@ -655,6 +659,10 @@ main,
 
     .project-image {
         height: 220px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 100px);
     }
 }
 

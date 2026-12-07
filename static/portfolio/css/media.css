@@ -1,6 +1,24 @@
 
 /* ==============================
-   Tablet Responsive
+   Responsive Header
+============================== */
+
+@media (max-width: 900px) {
+
+    .header-container {
+        padding: 10px 20px;
+    }
+
+    .header-logo {
+        width: 150px;
+        height: 115px;
+    }
+
+}
+
+
+/* ==============================
+   Tablet Navbar
 ============================== */
 
 @media (max-width: 900px) {
@@ -9,121 +27,122 @@
         padding: 0 20px;
     }
 
-    .navbar-menu {
-        gap: 18px;
-    }
-
     .navbar-links {
         gap: 15px;
-    }
-
-    /* Hero Section */
-    .hero-container {
-        gap: 35px;
-    }
-
-    .hero-content h1 {
-        font-size: 38px;
-    }
-
-    .hero-image img {
-        width: 280px;
-        height: 280px;
-    }
-
-    /* About Section */
-    .about-content {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .about-description {
-        padding: 25px;
     }
 
 }
 
 
 /* ==============================
-   Mobile Responsive
+   Mobile Navbar
 ============================== */
 
 @media (max-width: 768px) {
 
-    .header-container {
-        padding: 10px 15px;
-    }
-
-    .portfolio-name {
-        font-size: 18px;
-    }
-
-    .header-logo {
-        width: 38px;
-        height: 38px;
-    }
-
-    .login-btn {
-        padding: 8px 16px;
-        font-size: 13px;
-    }
-
     .navbar-container {
+        position: relative;
         min-height: 60px;
+        flex-wrap: wrap;
+    }
+
+    .navbar-logo {
+        font-size: 20px;
     }
 
     .navbar-toggle {
         display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background: var(--navbar-bg);
+        cursor: pointer;
+        z-index: 1002;
+    }
+
+    .navbar-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: var(--text-color);
+        border-radius: 5px;
+        transition: 0.3s ease;
     }
 
     .navbar-menu {
+        display: none;
         position: absolute;
-        top: 60px;
-        right: 0;
-        left: auto;
-        width: 120px;
-
-        background: color-mix(in srgb, var(--navbar-bg) 45%, transparent);
-        backdrop-filter: blur(7px);
-        -webkit-backdrop-filter: blur(20px);
-
-        display: flex;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: var(--navbar-bg);
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
         gap: 20px;
-
-        padding: 20px 10px;
-
-        transform: translateX(100%);
-        visibility: hidden;
-        transition: transform 0.35s ease, visibility 0.35s ease;
+        z-index: 1001;
     }
 
     .navbar-menu.active {
-        transform: translateX(0);
-        visibility: visible;
+        display: flex;
     }
 
     .navbar-links {
+        width: 100%;
         flex-direction: column;
-        align-items: center;
-        gap: 20px;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .navbar-links li {
+        width: 100%;
     }
 
     .navbar-links a {
         display: block;
-        font-size: 16px;
+        width: 100%;
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--border-color);
     }
 
     .theme-toggle {
-        align-self: center;
+        align-self: flex-start;
     }
 
+    /* Hamburger Animation */
 
-    /* Hero Section */
+    .navbar-toggle.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .navbar-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar-toggle.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+}
+
+
+/* ==============================
+   Mobile Hero Section
+============================== */
+
+@media (max-width: 768px) {
+
     .hero-section {
         min-height: auto;
-        padding: 65px 20px;
+        padding: 50px 20px;
     }
 
     .hero-container {
@@ -137,11 +156,10 @@
     }
 
     .hero-content h2 {
-        font-size: 23px;
+        font-size: 21px;
     }
 
     .hero-content p {
-        font-size: 15px;
         margin-left: auto;
         margin-right: auto;
     }
@@ -151,87 +169,154 @@
         height: 240px;
     }
 
+}
 
-    /* About Section */
-    .about-section {
-        padding: 65px 20px;
+
+/* ==============================
+   Tablet About Section
+============================== */
+
+@media (max-width: 900px) {
+
+    .about-container {
+        gap: 30px;
     }
 
-    .about-heading {
-        margin-bottom: 35px;
-    }
-
-    .about-heading h2 {
-        font-size: 32px;
-    }
-
-    .about-content {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .about-description {
-        padding: 22px;
-    }
-
-    .about-description h3 {
-        font-size: 22px;
-    }
-
-    .about-description p {
-        font-size: 15px;
-    }
-
-    .about-details {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .about-card {
-        min-height: 110px;
-        padding: 14px;
-        gap: 10px;
-    }
-
-    .about-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 20px;
-    }
-
-    .about-card h4 {
-        font-size: 14px;
-    }
-
-    .about-card p {
-        font-size: 12px;
-        overflow-wrap: anywhere;
+    .about-card-container {
+        gap: 15px;
     }
 
 }
 
 
 /* ==============================
-   Small Mobile
+   Mobile About Section
+============================== */
+
+@media (max-width: 768px) {
+
+    .about-container {
+        flex-direction: column;
+    }
+
+    .about-card-container {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================
+   Skills Responsive
+============================== */
+
+@media (max-width: 900px) {
+
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+}
+
+
+/* ==============================
+   Projects Responsive
+============================== */
+
+@media (max-width: 900px) {
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==============================
+   Contact Responsive
+============================== */
+
+@media (max-width: 768px) {
+
+    .contact-form-container {
+        padding: 25px 20px;
+    }
+
+}
+
+
+/* ==============================
+   Footer Responsive
+============================== */
+
+@media (max-width: 768px) {
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-about {
+        grid-column: auto;
+    }
+
+}
+
+
+/* ==============================
+   Small Mobile Devices
 ============================== */
 
 @media (max-width: 480px) {
 
-    .navbar-container {
-        padding: 0 15px;
+    .header-logo {
+        width: 120px;
+        height: 95px;
     }
 
-    .navbar-logo {
-        font-size: 21px;
-    }
-
-    .portfolio-name {
-        font-size: 16px;
-    }
-
-    /* Hero Section */
     .hero-content h1 {
         font-size: 29px;
+    }
+
+    .hero-content h2 {
+        font-size: 19px;
     }
 
     .hero-image img {
@@ -239,21 +324,27 @@
         height: 200px;
     }
 
-    /* About Section */
-    .about-section {
+    .about-section,
+    .skills-section,
+    .projects-section,
+    .contact-section {
         padding: 50px 15px;
     }
 
-    .about-heading h2 {
-        font-size: 28px;
-    }
-
-    .about-details {
+    .about-card-container {
         grid-template-columns: 1fr;
     }
 
-    .about-card {
-        min-height: 95px;
+    .project-content {
+        padding: 18px;
+    }
+
+    .contact-form-container {
+        padding: 20px 15px;
+    }
+
+    .contact-form button {
+        width: 100%;
     }
 
 }

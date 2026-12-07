@@ -1,0 +1,158 @@
+
+/* =====================================
+   THEME VARIABLES
+===================================== */
+
+:root {
+    /* Background Colors */
+    --bg-color: #101014;
+    --header-bg: #17171e;
+    --navbar-bg: #20202a;
+
+    /* Text Colors */
+    --text-color: #bda0a0;
+    --secondary-text: #b8b8c5;
+
+    /* Theme Colors */
+    --accent-color: #d6a6ff;
+    --border-color: #383844;
+    --hover-bg: #343442;
+
+    /* Page Background */
+    --page-gradient:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(104, 65, 180, 0.22),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            rgba(50, 65, 150, 0.18),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #0b0b18,
+            #171323,
+            #101014
+        );
+
+    /* Theme Toggle Colors */
+    --toggle-bg: linear-gradient(145deg, #252b3d, #111522);
+    --toggle-border: #454d63;
+
+    --toggle-shadow:
+        inset 2px 2px 5px rgba(255, 255, 255, 0.08),
+        inset -2px -2px 5px rgba(0, 0, 0, 0.5),
+        0 3px 8px rgba(0, 0, 0, 0.4);
+
+    --toggle-slider-bg:
+        linear-gradient(145deg, #d6a6ff, #8b5cf6);
+
+    /* Common Button Colors */
+    --button-text: #17121d;
+}
+
+
+/* =====================================
+   LIGHT THEME
+===================================== */
+
+[data-theme="light"] {
+
+    /* Background Colors */
+    --bg-color: #f7f5fa;
+    --header-bg: #ffffff;
+    --navbar-bg: #eeeaf5;
+
+    /* Text Colors */
+    --text-color: #25212c;
+    --secondary-text: #686273;
+
+    /* Theme Colors */
+    --accent-color: #8a42c5;
+    --border-color: #ded8e8;
+    --hover-bg: #e5dcef;
+
+    /* Page Background */
+    --page-gradient:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(255, 190, 210, 0.45),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            rgba(255, 220, 150, 0.35),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #f4f1ff,
+            #fff5f0,
+            #edf5ff
+        );
+
+    /* Theme Toggle Colors */
+    --toggle-bg: linear-gradient(145deg, #ffffff, #dfe3eb);
+    --toggle-border: #b8bfcc;
+
+    --toggle-shadow:
+        inset 2px 2px 5px rgba(255, 255, 255, 0.9),
+        inset -2px -2px 5px rgba(109, 104, 129, 0.573),
+        0 3px 8px rgba(2, 9, 9, 0.018);
+
+    --toggle-slider-bg:
+        radial-gradient(
+            circle at center,
+            #fff700 0%,
+            #ffdf00 35%,
+            #fbbf24 65%,
+            #f97316 100%
+        );
+
+    /* Common Button Colors */
+    --button-text: #ffffff;
+}
+
+
+/* =====================================
+   GLOBAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--page-gradient);
+    background-attachment: fixed;
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
