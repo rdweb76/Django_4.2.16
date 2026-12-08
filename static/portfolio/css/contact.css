@@ -37,7 +37,6 @@
 .contact-heading h2 {
     font-size: 30px;
     color: var(--text-color);
-    margin-bottom: 30px;
     margin-bottom: 25px;
 }
 
@@ -78,7 +77,6 @@
     line-height: 1;
     font-weight: bold;
     vertical-align: middle;
-    text-shadow: 0 0 8px rgba(190, 100, 255, 0.25);
     text-shadow: 0 0 8px rgba(190, 100, 255, 0.25);
 }
 
@@ -173,73 +171,6 @@
     border-color: rgba(147, 51, 234, 0.25);
 }
 
-/* ==============================
-   FORM GROUPS
-============================== */
-
-.contact-form .form-group {
-    width: 100%;
-    margin-bottom: 22px;
-}
-
-.contact-form label {
-    display: block;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-color);
-    margin-bottom: 9px;
-}
-
-/* ==============================
-   INPUT FIELDS
-============================== */
-
-.contact-form input,
-.contact-form textarea {
-    display: block;
-    width: 100%;
-    padding: 14px 16px;
-
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-
-    outline: none;
-    background: var(--bg-color);
-    color: var(--text-color);
-
-    font-family: inherit;
-    font-size: 15px;
-
-    transition: 0.3s ease;
-}
-
-.contact-form input {
-    height: 48px;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 10px rgba(170, 100, 220, 0.18);
-}
-
-/* Placeholder */
-
-.contact-form input::placeholder,
-.contact-form textarea::placeholder {
-    color: var(--text-color);
-    opacity: 0.5;
-}
-
-/* ==============================
-   TEXTAREA
-============================== */
-
-.contact-form textarea {
-    min-height: 160px;
-    resize: vertical;
-    line-height: 1.6;
-}
 
 /* ==============================
    SUBMIT BUTTON

@@ -123,7 +123,7 @@
 }
 
 @keyframes goldenUnderline {
-   from {
+    from {
         transform: translateX(-50%) scaleX(0);
         opacity: 0;
     }
@@ -214,8 +214,7 @@
     height: 32px;
 
     border-radius: 50%;
-    background: var(--toggle-slider-bg);
-
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -224,12 +223,72 @@
     transition: left 0.35s ease;
 }
 
-/* Theme Icon */
+/* Light Mode Theme Button */
+[data-theme="light"] .theme-toggle {
+    background: linear-gradient(
+        135deg,
+        #ecd40253,
+        #ffffffb0
+    );
 
-.theme-slider-icon {
-    font-size: 19px;
+    border-color: #e6a000;
+    box-shadow: 0 0 8px rgba(255, 179, 0, 0.3);
 }
 
+/* Common SVG Icon */
+
+.theme-icon {
+    position: absolute;
+
+    width: 21px;
+    height: 21px;
+
+    object-fit: contain;
+
+    transition: opacity 0.3s ease;
+}
+
+/* Sun Icon */
+
+.sun-icon {
+    display: none;
+    opacity: 0;
+    animation: sunIconRotate 8s linear infinite;
+}
+
+/* Moon Icon */
+
+.moon-icon {
+    display: block;
+    opacity: 1;
+    animation: moonGlow 3s ease-in-out infinite alternate,
+               moonFloat 4s ease-in-out infinite;
+}
+
+/* Sun Rotation Animation */
+@keyframes moonGlow {
+    from {
+        filter: drop-shadow(0 0 2px #b388ff);
+    }
+    to {
+        filter: drop-shadow(0 0 7px #c4a1ff);
+    }
+}
+
+@keyframes moonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+/* Sun Rotation Animation */
+@keyframes sunIconRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
 /* Theme Label */
 
 .theme-label {
@@ -266,6 +325,22 @@
 [data-theme="light"] .theme-label {
     left: 42px;
 }
+
+/* Light Mode - Hide Moon */
+
+[data-theme="light"] .moon-icon {
+    display: none;
+    opacity: 0;
+}
+
+/* Light Mode - Show Rotating Sun */
+
+[data-theme="light"] .sun-icon {
+    display: block;
+    opacity: 1;
+}
+
+
 
 /* Theme Toggle Hover */
 

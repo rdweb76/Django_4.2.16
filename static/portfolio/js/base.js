@@ -1,44 +1,39 @@
-
 /* ==============================
    Theme Switcher
 ============================== */
 
 const themeToggle = document.querySelector('.theme-toggle');
 const themeLabel = document.querySelector('.theme-label');
-const themeSliderIcon = document.querySelector('.theme-slider-icon');
 
 const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
 
 function updateTheme(theme) {
+
     document.documentElement.setAttribute('data-theme', theme);
 
-    if (themeLabel && themeSliderIcon) {
-        if (theme === 'dark') {
-            themeLabel.textContent = 'DARK MODE';
-            themeSliderIcon.textContent = '🌙';
-        } else {
-            themeLabel.textContent = 'LIGHT MODE';
-            themeSliderIcon.textContent = '☀️';
-        }
+    if (themeLabel) {
+        themeLabel.textContent =
+            theme === 'dark' ? 'DARK MODE' : 'LIGHT MODE';
     }
 }
 
 updateTheme(savedTheme);
 
 if (themeToggle) {
+
     themeToggle.addEventListener('click', function () {
 
         const currentTheme =
             document.documentElement.getAttribute('data-theme');
 
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        const newTheme =
+            currentTheme === 'dark' ? 'light' : 'dark';
 
         updateTheme(newTheme);
 
         localStorage.setItem('portfolio-theme', newTheme);
     });
 }
-
 
 /* ==============================
    Mobile Navbar
