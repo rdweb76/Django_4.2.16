@@ -1,4 +1,3 @@
-
 /* ==============================
    Responsive Header
 ============================== */
@@ -16,197 +15,8 @@
 
 }
 
-
-/* ==============================
-   Mobile Hero Section
-============================== */
-
-@media (max-width: 768px) {
-
-    .hero-section {
-        min-height: auto;
-        padding: 50px 20px;
-    }
-
-    .hero-container {
-        flex-direction: column-reverse;
-        text-align: center;
-        gap: 35px;
-    }
-
-    .hero-content h1 {
-        font-size: 34px;
-    }
-
-    .hero-content h2 {
-        font-size: 21px;
-    }
-
-    .hero-content p {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .hero-image img {
-        width: 240px;
-        height: 240px;
-    }
-
-}
-
-
-/* ==============================
-   Tablet About Section
-============================== */
-
-@media (max-width: 900px) {
-
-    .about-container {
-        gap: 30px;
-    }
-
-    .about-card-container {
-        gap: 15px;
-    }
-
-}
-
-
-/* ==============================
-   Mobile About Section
-============================== */
-
-@media (max-width: 768px) {
-
-    .about-container {
-        flex-direction: column;
-    }
-
-    .about-card-container {
-        width: 100%;
-    }
-
-}
-
-
-/* ==============================
-   Skills Responsive
-============================== */
-
-@media (max-width: 900px) {
-
-    .skills-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-}
-
-@media (max-width: 768px) {
-
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-
-}
-
+/* Preserve unlinked legacy spacing without activating it. */
 @media (max-width: 480px) {
-
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-}
-
-
-/* ==============================
-   Projects Responsive
-============================== */
-
-@media (max-width: 900px) {
-
-    .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-@media (max-width: 768px) {
-
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-
-/* ==============================
-   Contact Responsive
-============================== */
-
-@media (max-width: 768px) {
-
-    .contact-form-container {
-        padding: 25px 20px;
-    }
-
-}
-
-
-/* ==============================
-   Footer Responsive
-============================== */
-
-@media (max-width: 768px) {
-
-    .footer-content {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .footer-about {
-        grid-column: 1 / -1;
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    .footer-content {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-about {
-        grid-column: auto;
-    }
-
-}
-
-
-/* ==============================
-   Small Mobile Devices
-============================== */
-
-@media (max-width: 480px) {
-
-    .header-logo {
-        width: 120px;
-        height: 95px;
-    }
-
-    .hero-content h1 {
-        font-size: 29px;
-    }
-
-    .hero-content h2 {
-        font-size: 19px;
-    }
-
-    .hero-image img {
-        width: 200px;
-        height: 200px;
-    }
-
     .about-section,
     .skills-section,
     .projects-section,
@@ -214,20 +24,20 @@
         padding: 50px 15px;
     }
 
-    .about-card-container {
-        grid-template-columns: 1fr;
-    }
-
-    .project-content {
-        padding: 18px;
-    }
-
     .contact-form-container {
         padding: 20px 15px;
     }
+}
 
-    .contact-form button {
-        width: 100%;
+/* ==============================
+   Small Mobile Header
+============================== */
+
+@media (max-width: 480px) {
+
+    .header-logo {
+        width: 120px;
+        height: 95px;
     }
 
 }

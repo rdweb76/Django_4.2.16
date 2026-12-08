@@ -4,11 +4,8 @@
 ============================== */
 
 .site-footer {
-    width: 100%;
     padding: 45px 25px 20px;
     margin-top: 50px;
-    background: var(--header-bg);
-    border-top: 1px solid var(--border-color);
     position: relative;
     z-index: 2;
 }
@@ -61,11 +58,6 @@
 
 .footer-contact a {
     color: var(--secondary-text);
-    transition: 0.3s ease;
-}
-
-.footer-contact a:hover {
-    color: var(--accent-color);
 }
 
 /* Footer Social */
@@ -80,11 +72,9 @@
 .footer-social a {
     color: var(--secondary-text);
     font-size: 14px;
-    transition: 0.3s ease;
 }
 
 .footer-social a:hover {
-    color: var(--accent-color);
     padding-left: 5px;
 }
 
@@ -101,139 +91,4 @@
     color: var(--secondary-text);
     font-size: 13px;
     line-height: 1.8;
-}
-
-
-/* ==============================
-   Laptop Layout
-   3 Equal Sections
-============================== */
-
-@media (min-width: 1025px) {
-
-    .footer-content {
-        grid-template-columns: repeat(3, 400px);
-        justify-content: space-between;
-        gap: 20px;
-    }
-
-    .footer-content > div {
-        width: 400px;
-        max-width: 100%;
-    }
-
-}
-
-
-/* ==============================
-   Tablet Layout
-   About Center
-   Contact & Social Below
-============================== */
-
-@media (min-width: 601px) and (max-width: 1024px) {
-
-    .footer-content {
-        grid-template-columns: repeat(2, minmax(0, 400px));
-        justify-content: center;
-        gap: 25px;
-    }
-
-    .footer-content > div {
-        position: relative;
-        width: 400px;
-        max-width: 100%;
-        border-bottom: none;
-        padding-bottom: 25px;
-    }
-
-    /* About Center */
-
-    .footer-about {
-        grid-column: 1 / -1;
-        justify-self: center;
-        text-align: center;
-    }
-
-    .footer-about p {
-        max-width: 550px;
-        margin: auto;
-    }
-
-    /* Contact & Social */
-
-    .footer-contact,
-    .footer-social {
-        width: 400px;
-        max-width: 100%;
-    }
-
-    /* Tablet Underline - 700px */
-
-    .footer-content > div::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-
-        width: 700px;
-        max-width: 100%;
-        height: 1px;
-
-        background: var(--border-color);
-    }
-
-}
-
-
-/* ==============================
-   Mobile Layout
-   All Sections One Below Another
-============================== */
-
-@media (max-width: 600px) {
-
-    .site-footer {
-        padding: 35px 15px 20px;
-    }
-
-    .footer-content {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 25px;
-    }
-
-    .footer-content > div {
-        position: relative;
-        width: 100%;
-        max-width: 400px;
-        padding-bottom: 25px;
-        border-bottom: none;
-    }
-
-    .footer-about {
-        grid-column: auto;
-    }
-
-    .footer-about p {
-        max-width: 100%;
-    }
-
-    /* Mobile Underline - 450px */
-
-    .footer-content > div:not(:last-child)::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-
-        width: 450px;
-        max-width: 100%;
-        height: 1px;
-
-        background: var(--border-color);
-    }
-
 }

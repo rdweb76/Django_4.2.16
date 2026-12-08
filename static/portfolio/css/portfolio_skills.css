@@ -79,7 +79,6 @@
     color: var(--text-color);
     font-size: 15px;
     outline: none;
-    transition: 0.3s;
 }
 
 .skills-form-group input:focus,
@@ -100,7 +99,6 @@
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
 }
 
 .skill-submit-btn:hover {
@@ -156,7 +154,6 @@
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: 0.3s;
 }
 
 .skill-edit-link {
@@ -195,7 +192,6 @@
     color: var(--accent-color);
     text-decoration: none;
     font-weight: 600;
-    transition: 0.3s;
 }
 
 .skill-back-link:hover {
@@ -203,41 +199,3 @@
     color: #fff;
 }
 
-/* Responsive */
-
-@media (max-width: 600px) {
-
-    .skills-manage-section {
-        padding: 35px 15px;
-    }
-
-    .skill-manage-box {
-        padding: 20px;
-    }
-
-    .skills-manage-heading h2 {
-        font-size: 26px;
-    }
-
-    .skill-list {
-        grid-template-columns: 1fr;
-    }
-
-    .skill-manage-box h3 {
-        font-size: 20px;
-    }
-}
-
-@media (max-width: 400px) {
-
-    .skill-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .skill-edit-link,
-    .skill-delete-btn {
-        width: 100%;
-        text-align: center;
-    }
-}

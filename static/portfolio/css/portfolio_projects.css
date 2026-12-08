@@ -85,12 +85,6 @@
     resize: vertical;
 }
 
-.project-form-group input:focus,
-.project-form-group textarea:focus {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 8px rgba(170, 100, 220, 0.2);
-}
-
 .project-form-group input[type="file"] {
     cursor: pointer;
 }
@@ -107,17 +101,10 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s ease;
 }
 
 .project-submit-btn {
     width: 100%;
-}
-
-.project-submit-btn:hover,
-.project-delete-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 18px rgba(170, 100, 220, 0.3);
 }
 
 /* Edit and Delete Project Cards */
@@ -191,42 +178,3 @@
     padding: 20px;
 }
 
-/* Responsive Design */
-
-@media (max-width: 700px) {
-
-    .projects-manage-section {
-        padding: 40px 15px;
-    }
-
-    .project-manage-box {
-        padding: 22px 18px;
-    }
-
-    .projects-manage-heading h2 {
-        font-size: 27px;
-    }
-
-    .project-list {
-        grid-template-columns: 1fr;
-    }
-
-    .project-manage-box h3 {
-        font-size: 20px;
-    }
-}
-
-@media (max-width: 400px) {
-
-    .projects-manage-heading h2 {
-        font-size: 24px;
-    }
-
-    .project-manage-box {
-        padding: 20px 15px;
-    }
-
-    .project-item {
-        padding: 18px;
-    }
-}

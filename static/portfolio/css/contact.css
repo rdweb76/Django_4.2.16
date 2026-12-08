@@ -125,7 +125,6 @@
     font-family: inherit;
     font-size: 15px;
 
-    transition: all 0.3s ease;
     box-sizing: border-box;
 }
 
@@ -191,50 +190,6 @@
     font-weight: 600;
 
     cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.contact-form button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 18px rgba(170, 100, 220, 0.3);
-}
-
-/* ==============================
-   RESPONSIVE DESIGN
-============================== */
-
-@media (max-width: 600px) {
-
-    .contact-section {
-        padding: 60px 18px;
-    }
-
-    .contact-section .section-title,
-    .contact-heading h2 {
-        font-size: 29px;
-    }
-
-    .contact-heading p {
-        font-size: 14px;
-        margin-bottom: 25px;
-    }
-
-    .contact-form-container {
-        padding: 22px 18px;
-    }
-
-    .contact-form input {
-        height: 45px;
-    }
-
-    .contact-form textarea {
-        min-height: 130px;
-    }
-
-    .contact-form button {
-        width: 100%;
-        padding: 13px 20px;
-    }
 }
 
 /* ==============================
@@ -250,9 +205,6 @@
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-color);
     border-radius: 15px;
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
 
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }

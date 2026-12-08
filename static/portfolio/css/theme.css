@@ -1,4 +1,6 @@
 
+@import url("base.css");
+
 /* =====================================
    THEME VARIABLES
 ===================================== */
@@ -51,6 +53,13 @@
 
     /* Common Button Colors */
     --button-text: #17121d;
+
+    --flower-color-1: #d6a6ff;
+    --flower-color-2: #a855f7;
+    --flower-glow: rgba(190, 100, 255, 0.65);
+    --flower-dot: #d6a6ff;
+
+    --glass-card-background: rgba(25, 20, 45, 0.48);
 }
 
 
@@ -113,46 +122,11 @@
 
     /* Common Button Colors */
     --button-text: #ffffff;
-}
 
+    --flower-color-1: #ff9ecf;
+    --flower-color-2: #fbbf24;
+    --flower-glow: rgba(255, 150, 190, 0.65);
+    --flower-dot: #ec70b5;
 
-/* =====================================
-   GLOBAL STYLING
-===================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    min-height: 100vh;
-    background: var(--page-gradient);
-    background-attachment: fixed;
-    color: var(--text-color);
-    font-family: Arial, sans-serif;
-    transition:
-        background 0.3s ease,
-        color 0.3s ease;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button,
-input,
-textarea,
-select {
-    font-family: inherit;
-}
-
-button {
-    cursor: pointer;
+    --glass-card-background: rgba(255, 255, 255, 0.48);
 }

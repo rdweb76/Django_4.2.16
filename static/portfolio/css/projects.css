@@ -45,14 +45,10 @@
     border-radius: 15px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-color);
-    backdrop-filter: blur(12px);
-    transition: 0.3s ease;
 }
 
 .project-card:hover {
     transform: translateY(-7px);
-    border-color: var(--accent-color);
-    box-shadow: 0 8px 25px rgba(170, 100, 220, 0.15);
 }
 
 /* Project Image */
@@ -126,27 +122,3 @@
     gap: 30px;
 }
 
-
-/* ==============================
-   Projects Responsive
-============================== */
-@media (max-width: 600px) {
-
-    .projects-section {
-        padding: 60px 15px;
-    }
-
-    .projects-heading h2 {
-        font-size: 30px;
-    }
-
-    .projects-heading p {
-        font-size: 14px;
-    }
-
-    .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-}

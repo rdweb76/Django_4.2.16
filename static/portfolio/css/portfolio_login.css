@@ -82,12 +82,6 @@
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.portfolio-login-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 18px rgba(170, 100, 220, 0.3);
 }
 
 .login-error {
@@ -107,9 +101,5 @@
     color: var(--secondary-text);
     text-decoration: none;
     font-size: 14px;
-    transition: 0.3s ease;
 }
 
-.back-home-link:hover {
-    color: var(--accent-color);
-}

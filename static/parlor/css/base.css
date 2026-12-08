@@ -795,10 +795,6 @@ footer {
     overflow: hidden;
 }
 
-#themeToggleBtn .theme-switcher-label {
-    display: none;
-}
-
 #themeToggleBtn .themeprofile {
     width: 100%;
     height: 100%;

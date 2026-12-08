@@ -3,6 +3,220 @@
    Responsive Design
 ============================== */
 
+/* About Section */
+
+@media (max-width: 900px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-section {
+        padding: 60px 15px;
+    }
+
+    .about-heading h2 {
+        font-size: 30px;
+    }
+
+    .about-description {
+        padding: 22px;
+    }
+
+    .about-details {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .about-card {
+        padding: 18px;
+    }
+}
+
+/* Public Skills */
+
+@media (max-width: 1024px) {
+    .skills-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-section {
+        padding: 60px 15px;
+    }
+
+    .skills-heading h2 {
+        font-size: 30px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .skill-card {
+        padding: 20px 10px;
+    }
+
+    .skill-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .skill-card h3 {
+        font-size: 16px;
+    }
+}
+
+/* Public Projects */
+
+@media (max-width: 600px) {
+    .projects-section {
+        padding: 60px 15px;
+    }
+
+    .projects-heading h2 {
+        font-size: 30px;
+    }
+
+    .projects-heading p {
+        font-size: 14px;
+    }
+}
+
+/* Contact */
+
+@media (max-width: 600px) {
+    .contact-section {
+        padding: 60px 18px;
+    }
+
+    .contact-section .section-title,
+    .contact-heading h2 {
+        font-size: 29px;
+    }
+
+    .contact-heading p {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .contact-form input {
+        height: 45px;
+    }
+
+    .contact-form textarea {
+        min-height: 130px;
+    }
+
+    .contact-form button {
+        width: 100%;
+        padding: 13px 20px;
+    }
+}
+
+/* Footer */
+
+@media (min-width: 1025px) {
+    .footer-content {
+        grid-template-columns: repeat(3, 400px);
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .footer-content > div {
+        width: 400px;
+        max-width: 100%;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 400px));
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .footer-content > div {
+        position: relative;
+        width: 400px;
+        max-width: 100%;
+        border-bottom: none;
+        padding-bottom: 25px;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+        justify-self: center;
+        text-align: center;
+    }
+
+    .footer-about p {
+        max-width: 550px;
+        margin: auto;
+    }
+
+    .footer-contact,
+    .footer-social {
+        width: 400px;
+        max-width: 100%;
+    }
+
+    .footer-content > div::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 700px;
+        max-width: 100%;
+        height: 1px;
+        background: var(--border-color);
+    }
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 35px 15px 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 25px;
+    }
+
+    .footer-content > div {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        padding-bottom: 25px;
+        border-bottom: none;
+    }
+
+    .footer-about {
+        grid-column: auto;
+    }
+
+    .footer-about p {
+        max-width: 100%;
+    }
+
+    .footer-content > div:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 450px;
+        max-width: 100%;
+        height: 1px;
+        background: var(--border-color);
+    }
+}
+
 /* Tablets */
 
 @media (max-width: 900px) {
@@ -220,10 +434,6 @@
         padding: 20px 15px;
     }
 
-    .contact-form button {
-        width: 100%;
-    }
-
     .footer-social {
         gap: 12px;
     }
@@ -397,4 +607,130 @@
 
     animation: goldenUnderline 0.4s ease 0.6s forwards;
 }
+}
+
+/* Dashboard */
+
+@media (max-width: 900px) {
+    body .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    body .dashboard-section {
+        padding: 40px 15px;
+    }
+
+    body .dashboard-heading {
+        align-items: flex-start;
+    }
+
+    body .dashboard-heading h2 {
+        font-size: 25px;
+    }
+
+    body .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    body .dashboard-welcome {
+        padding: 20px;
+    }
+
+    body .dashboard-card {
+        min-height: 130px;
+    }
+}
+
+/* Profile Management */
+
+@media (max-width: 600px) {
+    body .profile-manage-section {
+        padding: 35px 15px;
+    }
+
+    body .profile-manage-container {
+        padding: 25px 18px;
+    }
+
+    body .profile-manage-heading h2 {
+        font-size: 25px;
+    }
+}
+
+/* Projects Management */
+
+@media (max-width: 700px) {
+    body .projects-manage-section {
+        padding: 40px 15px;
+    }
+
+    body .project-manage-box {
+        padding: 22px 18px;
+    }
+
+    body .projects-manage-heading h2 {
+        font-size: 27px;
+    }
+
+    body .project-list {
+        grid-template-columns: 1fr;
+    }
+
+    body .project-manage-box h3 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    body .projects-manage-heading h2 {
+        font-size: 24px;
+    }
+
+    body .project-manage-box {
+        padding: 20px 15px;
+    }
+
+    body .project-item {
+        padding: 18px;
+    }
+}
+
+/* Skills Management */
+
+@media (max-width: 600px) {
+    body .skills-manage-section {
+        padding: 35px 15px;
+    }
+
+    body .skill-manage-box {
+        padding: 20px;
+    }
+
+    body .skills-manage-heading h2 {
+        font-size: 26px;
+    }
+
+    body .skill-list {
+        grid-template-columns: 1fr;
+    }
+
+    body .skill-manage-box h3 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    body .skill-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body .skill-edit-link,
+    body .skill-delete-btn {
+        width: 100%;
+        text-align: center;
+    }
 }

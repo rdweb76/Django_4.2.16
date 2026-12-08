@@ -1,21 +1,4 @@
-/* Glowing Dots Theme Colors */
-:root {
-    --flower-color-1: #d6a6ff;
-    --flower-color-2: #a855f7;
-    --flower-glow: rgba(190, 100, 255, 0.65);
-    --flower-dot: #d6a6ff;
-}
-
-[data-theme="light"] {
-    --flower-color-1: #ff9ecf;
-    --flower-color-2: #fbbf24;
-    --flower-glow: rgba(255, 150, 190, 0.65);
-    --flower-dot: #ec70b5;
-}
-
 /* Global Floating Bubbles Animation */
-main { position: relative; }
-
 .flower-animation {
     position: fixed;
     inset: 0;
@@ -27,11 +10,6 @@ main { position: relative; }
 html[data-theme="dark"] .flower-animation {
     opacity: 0;
     visibility: hidden;
-}
-
-html[data-theme="light"] .flower-animation {
-    opacity: 1;
-    visibility: visible;
 }
 
 .floating-dots { position: absolute; inset: 0; }
@@ -180,21 +158,12 @@ html[data-theme="light"] .morning-sky {
 
 @keyframes sunRotate { to { transform: rotate(360deg); } }
 
-/* Smooth Glass Effect Cards */
-html[data-theme="dark"] .about-description,
-html[data-theme="dark"] .about-card,
-html[data-theme="dark"] .skill-card,
-html[data-theme="dark"] .project-card,
-html[data-theme="dark"] .contact-form-container {
-    background-color: rgba(25, 20, 45, 0.48);
-}
-
-html[data-theme="light"] .about-description,
-html[data-theme="light"] .about-card,
-html[data-theme="light"] .skill-card,
-html[data-theme="light"] .project-card,
-html[data-theme="light"] .contact-form-container {
-    background-color: rgba(255, 255, 255, 0.48);
+/* Shared Glass Cards */
+html[data-theme] .about-description,
+html[data-theme] .about-card,
+html[data-theme] .skill-card,
+html[data-theme] .project-card {
+    background-color: var(--glass-card-background);
 }
 
 .about-description,
@@ -202,10 +171,87 @@ html[data-theme="light"] .contact-form-container {
 .skill-card,
 .project-card,
 .contact-form-container {
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(16px);
     transition: background-color 0.8s ease, border-color 0.8s ease,
                 box-shadow 0.8s ease, backdrop-filter 0.8s ease;
+}
+
+.contact-form-container {
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.about-card,
+.skill-card,
+.project-card,
+.dashboard-card {
+    transition: 0.3s ease;
+}
+
+.about-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.dashboard-card:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 8px 25px rgba(170, 100, 220, 0.15);
+}
+
+.dashboard-logout-btn,
+.portfolio-login-btn,
+.profile-save-btn,
+.project-submit-btn,
+.project-delete-btn,
+.contact-form button {
+    transition: 0.3s ease;
+}
+
+.dashboard-logout-btn:hover,
+.portfolio-login-btn:hover,
+.profile-save-btn:hover,
+.project-submit-btn:hover,
+.project-delete-btn:hover,
+.contact-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(170, 100, 220, 0.3);
+}
+
+.back-home-link,
+.profile-back-link,
+.footer-contact a,
+.footer-social a {
+    transition: 0.3s ease;
+}
+
+.skill-submit-btn,
+.skill-edit-link,
+.skill-delete-btn,
+.skill-back-link {
+    transition: 0.3s;
+}
+
+.back-home-link:hover,
+.profile-back-link:hover,
+.footer-contact a:hover,
+.footer-social a:hover {
+    color: var(--accent-color);
+}
+
+.profile-form-group input:focus,
+.profile-form-group textarea:focus,
+.project-form-group input:focus,
+.project-form-group textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 8px rgba(170, 100, 220, 0.2);
+}
+
+.skills-form-group input,
+.skills-form-group select {
+    transition: 0.3s;
+}
+
+.contact-form-group input,
+.contact-form-group textarea {
+    transition: all 0.3s ease;
 }
 
 html[data-theme="light"] .flower-animation {

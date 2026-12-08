@@ -55,15 +55,10 @@
     border-radius: 15px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-color);
-    backdrop-filter: blur(12px);
-
-    transition: 0.3s ease;
 }
 
 .skill-card:hover {
     transform: translateY(-7px);
-    border-color: var(--accent-color);
-    box-shadow: 0 8px 25px rgba(170, 100, 220, 0.15);
 }
 
 /* Skill Icon */
@@ -101,48 +96,3 @@
     line-height: 1.6;
 }
 
-/* ==============================
-   Tablet - 4 Cards
-============================== */
-
-@media (max-width: 1024px) {
-
-    .skills-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-}
-
-/* ==============================
-   Mobile - 2 Cards
-============================== */
-
-@media (max-width: 600px) {
-
-    .skills-section {
-        padding: 60px 15px;
-    }
-
-    .skills-heading h2 {
-        font-size: 30px;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-    }
-
-    .skill-card {
-        padding: 20px 10px;
-    }
-
-    .skill-icon {
-        width: 55px;
-        height: 55px;
-    }
-
-    .skill-card h3 {
-        font-size: 16px;
-    }
-
-}
